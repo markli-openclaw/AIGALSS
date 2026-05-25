@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>公开表情样本来源库</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <meta name="theme-color" content="#081013" />
+    <link rel="stylesheet" href="./sources.css" />
+    <link rel="stylesheet" href="./pwa.css" />
+  </head>
+  <body>
+    <main class="sources">
+      <header class="header">
+        <div>
+          <p class="eyebrow">样本来源</p>
+          <h1>六类情绪公开数据集</h1>
+        </div>
+        <nav>
+          <a href="./manager.html">数据库管理</a>
+          <a href="./capture.html">数据库采集</a>
+          <a href="./labeler.html">人工标签</a>
+        </nav>
+      </header>
+
+      <section class="notice">
+        本页面用于整理公开研究数据集的来源和六类情绪映射。项目不保存或再分发原始图片、视频、音频；后续只导入结构化特征和标签。
+      </section>
+
+      <section class="filters">
+        <label>
+          <span>情绪</span>
+          <select id="emotionFilter">
+            <option value="all">全部</option>
+            <option value="happy">开心</option>
+            <option value="anger">愤怒</option>
+            <option value="sadness">伤心</option>
+            <option value="surprise">吃惊</option>
+            <option value="contempt">鄙夷</option>
+            <option value="disgust">厌恶</option>
+          </select>
+        </label>
+        <label>
+          <span>模态</span>
+          <select id="modalityFilter">
+            <option value="all">全部</option>
+            <option value="face">人脸</option>
+            <option value="audio">音频</option>
+            <option value="FACS">FACS</option>
+            <option value="depth">深度</option>
+            <option value="text">文本</option>
+          </select>
+        </label>
+      </section>
+
+      <section id="emotionSummary" class="emotion-summary"></section>
+      <section id="sourceList" class="source-list"></section>
+    </main>
+
+    <script src="./pwa.js"></script>
+    <script src="./sources.js"></script>
+  </body>
+</html>

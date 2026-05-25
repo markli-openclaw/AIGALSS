@@ -1,0 +1,128 @@
+{
+  "version": 1,
+  "source": "FERPlus",
+  "repository": "https://github.com/microsoft/FERPlus",
+  "paper": "Training Deep Networks for Facial Expression Recognition with Crowd-Sourced Label Distribution",
+  "targetEmotions": ["happy", "anger", "sadness", "surprise", "contempt", "disgust"],
+  "sourceColumns": [
+    "neutral",
+    "happiness",
+    "surprise",
+    "sadness",
+    "anger",
+    "disgust",
+    "fear",
+    "contempt",
+    "unknown",
+    "NF"
+  ],
+  "labelMapping": {
+    "neutral": {
+      "target": "neutral",
+      "useAsTarget": false,
+      "useAsBaseline": true,
+      "notes": "中性/基线样本，可用于降低自然脸误判。"
+    },
+    "happiness": {
+      "target": "happy",
+      "useAsTarget": true,
+      "notes": "开心维度。"
+    },
+    "surprise": {
+      "target": "surprise",
+      "useAsTarget": true,
+      "notes": "吃惊维度。"
+    },
+    "sadness": {
+      "target": "sadness",
+      "useAsTarget": true,
+      "notes": "伤心维度。"
+    },
+    "anger": {
+      "target": "anger",
+      "useAsTarget": true,
+      "notes": "愤怒维度。"
+    },
+    "disgust": {
+      "target": "disgust",
+      "useAsTarget": true,
+      "notes": "厌恶维度。"
+    },
+    "fear": {
+      "target": "outside_target",
+      "useAsTarget": false,
+      "notes": "暂不作为目标类，保留用于后续扩展或与吃惊区分。"
+    },
+    "contempt": {
+      "target": "contempt",
+      "useAsTarget": true,
+      "notes": "鄙夷维度。"
+    },
+    "unknown": {
+      "target": "unknown",
+      "useAsTarget": false,
+      "notes": "未知/不确定。占比过高时不建议训练。"
+    },
+    "NF": {
+      "target": "non_face",
+      "useAsTarget": false,
+      "notes": "Not a Face。存在该投票时应谨慎，过高应排除。"
+    }
+  },
+  "conversionRules": {
+    "targetNormalization": "六个目标类分别使用该类别投票数 / 有效投票数。",
+    "validVoteColumns": ["neutral", "happiness", "surprise", "sadness", "anger", "disgust", "fear", "contempt"],
+    "excludeWhen": {
+      "nonFaceVotesGreaterThan": 0,
+      "unknownRatioGreaterThan": 0.4,
+      "validVoteTotalLessThan": 3
+    },
+    "neutralHandling": {
+      "keepNeutralField": true,
+      "neutralDoesNotSuppressTargets": true,
+      "notes": "neutral 单独保存，不直接从六类分数中扣除。"
+    },
+    "fearHandling": {
+      "keepFearField": true,
+      "mapToSurprise": false,
+      "notes": "fear 不直接映射为 surprise，避免污染吃惊样本。"
+    }
+  },
+  "recommendedRecordShape": {
+    "sourceDataset": "FERPlus",
+    "sourceId": "",
+    "sourceVotes": {
+      "neutral": 0,
+      "happiness": 0,
+      "surprise": 0,
+      "sadness": 0,
+      "anger": 0,
+      "disgust": 0,
+      "fear": 0,
+      "contempt": 0,
+      "unknown": 0,
+      "NF": 0
+    },
+    "targetLabels": {
+      "happy": 0,
+      "anger": 0,
+      "sadness": 0,
+      "surprise": 0,
+      "contempt": 0,
+      "disgust": 0
+    },
+    "auxiliaryLabels": {
+      "neutral": 0,
+      "fear": 0,
+      "unknown": 0
+    },
+    "quality": {
+      "trainable": true,
+      "uncertain": false,
+      "nonFace": false
+    },
+    "features": {},
+    "landmarks": null,
+    "audio": null
+  }
+}

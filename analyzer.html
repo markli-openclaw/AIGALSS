@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>视频表情数据分析工具</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <meta name="theme-color" content="#081013" />
+    <link rel="stylesheet" href="./analyzer.css" />
+    <link rel="stylesheet" href="./pwa.css" />
+  </head>
+  <body>
+    <main class="analyzer">
+      <header class="header">
+        <div>
+          <p class="eyebrow">数据工具</p>
+          <h1>视频表情特征提取</h1>
+        </div>
+        <nav>
+          <a href="./index.html">实时测试</a>
+          <a href="./capture.html">数据库采集</a>
+          <a href="./manager.html">数据库管理</a>
+          <a href="./labeler.html">人工标签</a>
+          <a href="./inspector.html">数据检查</a>
+        </nav>
+      </header>
+
+      <section class="workspace">
+        <section class="preview">
+          <video id="sourceVideo" playsinline muted preload="metadata"></video>
+          <canvas id="previewCanvas"></canvas>
+          <div id="emptyState" class="empty-state">选择一段视频开始分析</div>
+        </section>
+
+        <section class="controls" aria-label="analysis controls">
+          <label class="file-control">
+            <span>选择视频</span>
+            <input id="videoFile" type="file" accept="video/*" />
+          </label>
+
+          <label class="select-control">
+            <span>采样帧率</span>
+            <select id="sampleRate">
+              <option value="5">5 fps</option>
+              <option value="10" selected>10 fps</option>
+              <option value="15">15 fps</option>
+            </select>
+          </label>
+
+          <div class="button-row">
+            <button id="startAnalysis" type="button">开始分析</button>
+            <button id="stopAnalysis" type="button">停止</button>
+          </div>
+
+          <progress id="progress" value="0" max="100"></progress>
+          <p id="status">等待选择视频</p>
+
+          <div class="stats">
+            <div>
+              <span>已处理</span>
+              <strong id="frameCount">0</strong>
+            </div>
+            <div>
+              <span>检测到脸</span>
+              <strong id="faceCount">0</strong>
+            </div>
+            <div>
+              <span>当前时间</span>
+              <strong id="timePoint">0.00s</strong>
+            </div>
+          </div>
+
+          <div class="emotions">
+            <div class="emotion emotion-happy">
+              <span>开心</span>
+              <strong id="happyValue">0</strong>
+            </div>
+            <div class="emotion emotion-anger">
+              <span>愤怒</span>
+              <strong id="angerValue">0</strong>
+            </div>
+            <div class="emotion emotion-sadness">
+              <span>伤心</span>
+              <strong id="sadnessValue">0</strong>
+            </div>
+            <div class="emotion emotion-surprise">
+              <span>吃惊</span>
+              <strong id="surpriseValue">0</strong>
+            </div>
+            <div class="emotion emotion-contempt">
+              <span>鄙夷</span>
+              <strong id="contemptValue">0</strong>
+            </div>
+            <div class="emotion emotion-disgust">
+              <span>厌恶</span>
+              <strong id="disgustValue">0</strong>
+            </div>
+          </div>
+
+          <div class="button-row">
+            <button id="exportJson" type="button">导出 JSON</button>
+            <button id="exportCsv" type="button">导出 CSV</button>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh/face_mesh.js" crossorigin="anonymous"></script>
+    <script src="./pwa.js"></script>
+    <script src="./analyzer.js"></script>
+  </body>
+</html>

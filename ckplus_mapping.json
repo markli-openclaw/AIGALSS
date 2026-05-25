@@ -1,0 +1,150 @@
+{
+  "version": 1,
+  "source": "CK+",
+  "paper": "The Extended Cohn-Kanade Dataset (CK+): A complete dataset for action unit and emotion-specified expression",
+  "targetEmotions": ["happy", "anger", "sadness", "surprise", "contempt", "disgust"],
+  "sourceEmotions": ["Anger", "Contempt", "Disgust", "Fear", "Happy", "Sadness", "Surprise"],
+  "emotionMapping": {
+    "Anger": {
+      "target": "anger",
+      "trainable": true,
+      "requiredAUs": ["AU23", "AU24"],
+      "optionalAUs": ["AU4", "AU5", "AU7"],
+      "notes": "嘴唇紧张/压紧是强证据，眉压低只是辅助。"
+    },
+    "Contempt": {
+      "target": "contempt",
+      "trainable": true,
+      "requiredAUs": ["AU14"],
+      "optionalAUs": ["unilateral AU12"],
+      "notes": "需区分真实 AU14 与说话/侧脸造成的嘴角不对称。"
+    },
+    "Disgust": {
+      "target": "disgust",
+      "trainable": true,
+      "requiredAUs": ["AU9 or AU10"],
+      "optionalAUs": ["AU16"],
+      "notes": "皱鼻或上唇抬起是核心，眼睛变窄不能单独作为厌恶证据。"
+    },
+    "Fear": {
+      "target": "outside_target",
+      "trainable": false,
+      "requiredAUs": ["AU1", "AU2", "AU4", "AU5", "AU20", "AU25 or AU26 or AU27"],
+      "optionalAUs": [],
+      "notes": "本项目暂不训练恐惧，保留用于和吃惊区分。"
+    },
+    "Happy": {
+      "target": "happy",
+      "trainable": true,
+      "requiredAUs": ["AU12"],
+      "optionalAUs": ["AU6", "AU25"],
+      "notes": "嘴角拉起是核心，AU6 可辅助区分真实开心笑。"
+    },
+    "Sadness": {
+      "target": "sadness",
+      "trainable": true,
+      "requiredAUs": ["AU1+AU4+AU15 or AU11"],
+      "optionalAUs": ["AU6+AU15"],
+      "notes": "眉内上扬/眉压低/嘴角下压组合比单个嘴角变化更可靠。"
+    },
+    "Surprise": {
+      "target": "surprise",
+      "trainable": true,
+      "requiredAUs": ["AU1+AU2 or AU5"],
+      "optionalAUs": ["AU25", "AU26"],
+      "notes": "眼睁大与眉上扬是核心，张嘴只是辅助。"
+    }
+  },
+  "recommendedAuEvidence": {
+    "AU1": {
+      "name": "Inner Brow Raiser",
+      "projectFeatureHints": ["browInnerUp", "inner brow distance"],
+      "relatedEmotions": ["sadness", "surprise", "fear"]
+    },
+    "AU2": {
+      "name": "Outer Brow Raiser",
+      "projectFeatureHints": ["outer brow lift"],
+      "relatedEmotions": ["surprise", "fear"]
+    },
+    "AU4": {
+      "name": "Brow Lowerer",
+      "projectFeatureHints": ["browDrop", "brow tension"],
+      "relatedEmotions": ["anger", "sadness", "fear"]
+    },
+    "AU5": {
+      "name": "Upper Lid Raiser",
+      "projectFeatureHints": ["eyeWiden"],
+      "relatedEmotions": ["surprise", "fear", "anger"]
+    },
+    "AU6": {
+      "name": "Cheek Raiser",
+      "projectFeatureHints": ["eye narrowing with smile", "cheek lift"],
+      "relatedEmotions": ["happy", "sadness exception"]
+    },
+    "AU9": {
+      "name": "Nose Wrinkler",
+      "projectFeatureHints": ["noseWrinkle"],
+      "relatedEmotions": ["disgust"]
+    },
+    "AU10": {
+      "name": "Upper Lip Raiser",
+      "projectFeatureHints": ["upperLipRaise"],
+      "relatedEmotions": ["disgust"]
+    },
+    "AU12": {
+      "name": "Lip Corner Puller",
+      "projectFeatureHints": ["mouthCornerLift", "mouthWidthLift"],
+      "relatedEmotions": ["happy"]
+    },
+    "AU14": {
+      "name": "Dimpler",
+      "projectFeatureHints": ["mouthAsymmetry", "corner compression"],
+      "relatedEmotions": ["contempt"]
+    },
+    "AU15": {
+      "name": "Lip Corner Depressor",
+      "projectFeatureHints": ["frownLift", "mouth corner down"],
+      "relatedEmotions": ["sadness"]
+    },
+    "AU23": {
+      "name": "Lip Tightener",
+      "projectFeatureHints": ["mouthNarrow", "lip tension"],
+      "relatedEmotions": ["anger"]
+    },
+    "AU24": {
+      "name": "Lip Pressor",
+      "projectFeatureHints": ["mouthPress", "lip compression"],
+      "relatedEmotions": ["anger"]
+    },
+    "AU25": {
+      "name": "Lips Part",
+      "projectFeatureHints": ["mouthOpenLift"],
+      "relatedEmotions": ["surprise", "happy"]
+    },
+    "AU26": {
+      "name": "Jaw Drop",
+      "projectFeatureHints": ["jawDrop"],
+      "relatedEmotions": ["surprise", "fear"]
+    },
+    "AU27": {
+      "name": "Mouth Stretch",
+      "projectFeatureHints": ["large mouth open"],
+      "relatedEmotions": ["fear"]
+    }
+  },
+  "recommendedPipeline": [
+    "extract_landmarks_and_audio",
+    "estimate_au_evidence",
+    "estimate_six_emotion_strengths",
+    "calibrate_valence_arousal",
+    "mark_uncertain_or_mixed"
+  ],
+  "projectAdjustments": {
+    "happy": "增加 AU6 眼周证据以区分真实笑和礼貌笑。",
+    "anger": "增加嘴唇压紧/紧张特征，不只依赖眉毛。",
+    "sadness": "强化 AU1+AU4+AU15 组合证据。",
+    "surprise": "强化 AU1+AU2/AU5，张嘴只作为辅助。",
+    "contempt": "用 AU14 证据和时间稳定性削弱说话误判。",
+    "disgust": "以 AU9/AU10 为核心，降低眼睛变窄权重。"
+  }
+}

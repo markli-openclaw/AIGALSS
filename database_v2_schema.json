@@ -1,0 +1,414 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aigalss.local/schemas/ai-glasses-emotion-database-v2.schema.json",
+  "title": "AI Glasses Emotion Database v2",
+  "type": "object",
+  "required": ["version", "createdAt", "metadata", "sources", "clips"],
+  "properties": {
+    "version": {
+      "const": "2.0.0"
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "metadata": {
+      "type": "object",
+      "required": ["project", "storagePolicy", "targetEmotions"],
+      "properties": {
+        "project": {
+          "type": "string",
+          "default": "AI Glasses Emotion Database"
+        },
+        "storagePolicy": {
+          "type": "object",
+          "required": ["rawVideoStored", "rawAudioStored", "rawImageStored", "featureOnly"],
+          "properties": {
+            "rawVideoStored": { "type": "boolean", "const": false },
+            "rawAudioStored": { "type": "boolean", "const": false },
+            "rawImageStored": { "type": "boolean", "const": false },
+            "featureOnly": { "type": "boolean", "const": true },
+            "notes": { "type": "string" }
+          }
+        },
+        "targetEmotions": {
+          "type": "array",
+          "items": {
+            "enum": ["happy", "anger", "sadness", "surprise", "contempt", "disgust"]
+          },
+          "minItems": 6,
+          "maxItems": 6
+        },
+        "schemaNotes": {
+          "type": "string"
+        }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/source" }
+    },
+    "clips": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/clip" }
+    }
+  },
+  "$defs": {
+    "source": {
+      "type": "object",
+      "required": ["sourceId", "sourceType", "sourceName", "license"],
+      "properties": {
+        "sourceId": { "type": "string" },
+        "sourceType": {
+          "enum": ["self_collected", "public_dataset", "research_dataset", "imported_feature_set"]
+        },
+        "sourceName": { "type": "string" },
+        "datasetName": { "type": "string" },
+        "datasetVersion": { "type": "string" },
+        "license": {
+          "type": "object",
+          "properties": {
+            "name": { "type": "string" },
+            "researchOnly": { "type": "boolean" },
+            "commercialUseAllowed": { "type": "boolean" },
+            "redistributionAllowed": { "type": "boolean" },
+            "derivedDataRestrictions": { "type": "string" },
+            "url": { "type": "string" }
+          }
+        },
+        "citation": { "type": "string" },
+        "notes": { "type": "string" }
+      }
+    },
+    "clip": {
+      "type": "object",
+      "required": ["clipId", "sourceId", "createdAt", "scene", "device", "quality", "labels", "frames"],
+      "properties": {
+        "clipId": { "type": "string" },
+        "sourceId": { "type": "string" },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "sourceRef": {
+          "type": "object",
+          "properties": {
+            "externalId": { "type": "string" },
+            "fileName": { "type": "string" },
+            "datasetSplit": { "type": "string" },
+            "fold": { "type": ["integer", "null"] },
+            "sourceNote": { "type": "string" }
+          }
+        },
+        "scene": { "$ref": "#/$defs/scene" },
+        "device": { "$ref": "#/$defs/device" },
+        "subject": { "$ref": "#/$defs/subject" },
+        "quality": { "$ref": "#/$defs/quality" },
+        "labels": { "$ref": "#/$defs/labels" },
+        "clipFeatures": { "$ref": "#/$defs/clipFeatures" },
+        "frames": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/frame" }
+        },
+        "events": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/event" },
+          "default": []
+        },
+        "splits": { "$ref": "#/$defs/splits" },
+        "notes": { "type": "string" }
+      }
+    },
+    "scene": {
+      "type": "object",
+      "properties": {
+        "scenario": {
+          "type": "string",
+          "description": "High-level scenario, e.g. DailyLife, Work, School, Medical, Interview, Drama, Outdoor."
+        },
+        "sceneType": {
+          "type": "string",
+          "description": "Dialogue, conflict, comedy, crying, surprise reaction, neutral conversation, etc."
+        },
+        "sourceGenre": { "type": "string" },
+        "sourceContext": { "type": "string" },
+        "locationType": {
+          "enum": ["indoor", "outdoor", "vehicle", "unknown"]
+        },
+        "lighting": {
+          "enum": ["bright", "normal", "dim", "backlit", "mixed", "unknown"]
+        },
+        "noiseLevel": {
+          "enum": ["quiet", "normal", "noisy", "very_noisy", "unknown"]
+        },
+        "crowdLevel": {
+          "enum": ["single", "few", "crowded", "unknown"]
+        }
+      }
+    },
+    "device": {
+      "type": "object",
+      "properties": {
+        "deviceType": {
+          "enum": ["phone", "prototype_glasses", "webcam", "screen_capture", "public_dataset", "unknown"]
+        },
+        "deviceName": { "type": "string" },
+        "cameraFps": { "type": ["number", "null"] },
+        "audioSampleRate": { "type": ["number", "null"] },
+        "processingDevice": {
+          "enum": ["phone", "desktop", "cloud", "unknown"]
+        },
+        "captureMode": {
+          "enum": ["realtime_camera", "screen_capture", "video_import", "dataset_import", "unknown"]
+        }
+      }
+    },
+    "subject": {
+      "type": "object",
+      "properties": {
+        "subjectId": { "type": "string" },
+        "actorId": { "type": "string" },
+        "gender": { "type": "string" },
+        "ageRange": { "type": "string" },
+        "raceEthnicity": { "type": "string" },
+        "isActor": { "type": ["boolean", "null"] },
+        "isKnownPerson": { "type": ["boolean", "null"] },
+        "notes": { "type": "string" }
+      }
+    },
+    "quality": {
+      "type": "object",
+      "required": ["trainable", "faceRate", "audioRate"],
+      "properties": {
+        "trainable": { "type": "boolean" },
+        "faceRate": { "type": "number", "minimum": 0, "maximum": 1 },
+        "audioRate": { "type": "number", "minimum": 0, "maximum": 1 },
+        "validFrameCount": { "type": "integer", "minimum": 0 },
+        "totalFrameCount": { "type": "integer", "minimum": 0 },
+        "labelConfidence": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+        "agreement": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+        "genuineness": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+        "uncertain": { "type": "boolean" },
+        "mixedEmotion": { "type": "boolean" },
+        "nonFace": { "type": "boolean" },
+        "hasAudio": { "type": "boolean" },
+        "hasVisual": { "type": "boolean" },
+        "qualityLevel": {
+          "enum": ["good", "review", "bad", "unknown"]
+        }
+      }
+    },
+    "labels": {
+      "type": "object",
+      "required": ["target", "auxiliary"],
+      "properties": {
+        "target": { "$ref": "#/$defs/targetLabels" },
+        "auxiliary": { "$ref": "#/$defs/auxiliaryLabels" },
+        "valenceArousal": { "$ref": "#/$defs/valenceArousal" },
+        "sourceLabel": { "type": "string" },
+        "sourceDistribution": { "type": "object" },
+        "human": { "$ref": "#/$defs/humanLabels" }
+      }
+    },
+    "targetLabels": {
+      "type": "object",
+      "required": ["happy", "anger", "sadness", "surprise", "contempt", "disgust"],
+      "properties": {
+        "happy": { "type": "number", "minimum": 0, "maximum": 1 },
+        "anger": { "type": "number", "minimum": 0, "maximum": 1 },
+        "sadness": { "type": "number", "minimum": 0, "maximum": 1 },
+        "surprise": { "type": "number", "minimum": 0, "maximum": 1 },
+        "contempt": { "type": "number", "minimum": 0, "maximum": 1 },
+        "disgust": { "type": "number", "minimum": 0, "maximum": 1 }
+      }
+    },
+    "auxiliaryLabels": {
+      "type": "object",
+      "properties": {
+        "neutral": { "type": "number", "minimum": 0, "maximum": 1 },
+        "calm": { "type": "number", "minimum": 0, "maximum": 1 },
+        "fear": { "type": "number", "minimum": 0, "maximum": 1 },
+        "anxiety": { "type": "number", "minimum": 0, "maximum": 1 },
+        "helplessness": { "type": "number", "minimum": 0, "maximum": 1 },
+        "disappointment": { "type": "number", "minimum": 0, "maximum": 1 },
+        "repression": { "type": "number", "minimum": 0, "maximum": 1 },
+        "unknown": { "type": "number", "minimum": 0, "maximum": 1 }
+      }
+    },
+    "valenceArousal": {
+      "type": "object",
+      "properties": {
+        "valence": { "type": ["number", "null"], "minimum": -1, "maximum": 1 },
+        "arousal": { "type": ["number", "null"], "minimum": -1, "maximum": 1 }
+      }
+    },
+    "humanLabels": {
+      "type": "object",
+      "properties": {
+        "labelerId": { "type": "string" },
+        "target": { "$ref": "#/$defs/targetLabels" },
+        "auxiliary": { "$ref": "#/$defs/auxiliaryLabels" },
+        "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+        "description": {
+          "type": "object",
+          "properties": {
+            "zh": { "type": "string" },
+            "en": { "type": "string" }
+          }
+        },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      }
+    },
+    "clipFeatures": {
+      "type": "object",
+      "properties": {
+        "sampledFrames": { "type": "integer", "minimum": 0 },
+        "durationMs": { "type": ["number", "null"] },
+        "visualStats": { "type": "object" },
+        "audioStats": { "type": "object" },
+        "scoreStats": { "type": "object" },
+        "sceneStats": { "type": "object" }
+      }
+    },
+    "frame": {
+      "type": "object",
+      "required": ["frameIndex", "timeMs", "faceDetected", "features"],
+      "properties": {
+        "frameIndex": { "type": "integer", "minimum": 0 },
+        "timeMs": { "type": "number", "minimum": 0 },
+        "faceDetected": { "type": "boolean" },
+        "features": { "$ref": "#/$defs/visualFeatures" },
+        "audio": { "$ref": "#/$defs/audioFeatures" },
+        "auEvidence": { "$ref": "#/$defs/auEvidence" },
+        "scores": { "$ref": "#/$defs/targetLabels" },
+        "landmarks": {
+          "type": ["array", "null"],
+          "items": {
+            "type": "object",
+            "properties": {
+              "x": { "type": "number" },
+              "y": { "type": "number" },
+              "z": { "type": "number" }
+            }
+          }
+        }
+      }
+    },
+    "visualFeatures": {
+      "type": "object",
+      "properties": {
+        "eyeOpen": { "type": "number" },
+        "leftEyeOpen": { "type": "number" },
+        "rightEyeOpen": { "type": "number" },
+        "mouthOpen": { "type": "number" },
+        "mouthWidth": { "type": "number" },
+        "mouthCornerLift": { "type": "number" },
+        "mouthAsymmetry": { "type": "number" },
+        "upperLipRaise": { "type": "number" },
+        "noseWrinkle": { "type": "number" },
+        "browLeft": { "type": "number" },
+        "browRight": { "type": "number" },
+        "browCenter": { "type": "number" },
+        "jawDrop": { "type": "number" },
+        "headTurn": { "type": "number" },
+        "gazeBalance": { "type": "number" },
+        "baselineDelta": { "type": "object" }
+      },
+      "additionalProperties": true
+    },
+    "audioFeatures": {
+      "type": "object",
+      "properties": {
+        "level": { "type": "number" },
+        "pitch": { "type": "number" },
+        "pitchChange": { "type": "number" },
+        "stress": { "type": "number" },
+        "pitchMean": { "type": "number" },
+        "pitchVariance": { "type": "number" },
+        "energyMean": { "type": "number" },
+        "energyVariance": { "type": "number" },
+        "speakingRate": { "type": ["number", "null"] },
+        "pauseRatio": { "type": ["number", "null"] },
+        "spectralCentroid": { "type": ["number", "null"] },
+        "jitter": { "type": ["number", "null"] },
+        "shimmer": { "type": ["number", "null"] },
+        "voicedRatio": { "type": ["number", "null"] }
+      },
+      "additionalProperties": true
+    },
+    "auEvidence": {
+      "type": "object",
+      "properties": {
+        "AU1": { "type": "number", "minimum": 0, "maximum": 1 },
+        "AU2": { "type": "number", "minimum": 0, "maximum": 1 },
+        "AU4": { "type": "number", "minimum": 0, "maximum": 1 },
+        "AU5": { "type": "number", "minimum": 0, "maximum": 1 },
+        "AU6": { "type": "number", "minimum": 0, "maximum": 1 },
+        "AU9": { "type": "number", "minimum": 0, "maximum": 1 },
+        "AU10": { "type": "number", "minimum": 0, "maximum": 1 },
+        "AU12": { "type": "number", "minimum": 0, "maximum": 1 },
+        "AU14": { "type": "number", "minimum": 0, "maximum": 1 },
+        "AU15": { "type": "number", "minimum": 0, "maximum": 1 },
+        "AU23": { "type": "number", "minimum": 0, "maximum": 1 },
+        "AU24": { "type": "number", "minimum": 0, "maximum": 1 },
+        "AU25": { "type": "number", "minimum": 0, "maximum": 1 },
+        "AU26": { "type": "number", "minimum": 0, "maximum": 1 },
+        "AU27": { "type": "number", "minimum": 0, "maximum": 1 }
+      },
+      "additionalProperties": true
+    },
+    "event": {
+      "type": "object",
+      "required": ["eventId", "eventType", "onsetFrame", "apexFrame", "offsetFrame"],
+      "properties": {
+        "eventId": { "type": "string" },
+        "eventType": {
+          "enum": ["micro", "macro", "blink", "speech_mouth", "head_movement", "other_movement", "uncertain"]
+        },
+        "onsetFrame": { "type": "integer", "minimum": 0 },
+        "apexFrame": { "type": "integer", "minimum": 0 },
+        "offsetFrame": { "type": "integer", "minimum": 0 },
+        "durationMs": { "type": "number", "minimum": 0 },
+        "auEvidence": { "$ref": "#/$defs/auEvidence" },
+        "target": { "$ref": "#/$defs/targetLabels" },
+        "auxiliary": { "$ref": "#/$defs/auxiliaryLabels" },
+        "eventFeatures": {
+          "type": "object",
+          "properties": {
+            "onsetFeatures": { "type": "object" },
+            "apexFeatures": { "type": "object" },
+            "offsetFeatures": { "type": "object" },
+            "deltaOnsetToApex": { "type": "object" },
+            "deltaApexToOffset": { "type": "object" },
+            "velocity": { "type": "object" },
+            "windowStats": { "type": "object" }
+          }
+        },
+        "spotting": {
+          "type": "object",
+          "properties": {
+            "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+            "method": { "type": "string" }
+          }
+        }
+      }
+    },
+    "splits": {
+      "type": "object",
+      "properties": {
+        "randomSplit": {
+          "enum": ["train", "validation", "test", "unused", "unknown"]
+        },
+        "crossSceneSplit": {
+          "enum": ["train", "validation", "test", "unused", "unknown"]
+        },
+        "crossSubjectSplit": {
+          "enum": ["train", "validation", "test", "unused", "unknown"]
+        },
+        "crossSourceSplit": {
+          "enum": ["train", "validation", "test", "unused", "unknown"]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,207 @@
+{
+  "version": 1,
+  "source": "RAVDESS",
+  "paper": "The Ryerson Audio-Visual Database of Emotional Speech and Song (RAVDESS): A dynamic, multimodal set of facial and vocal expressions in North American English",
+  "doi": "10.1371/journal.pone.0196391",
+  "targetEmotions": ["happy", "anger", "sadness", "surprise", "contempt", "disgust"],
+  "filenamePattern": "Modality-Channel-Emotion-Intensity-Statement-Repetition-Actor",
+  "filenameFields": {
+    "modality": {
+      "01": "audio_video",
+      "02": "video_only",
+      "03": "audio_only"
+    },
+    "channel": {
+      "01": "speech",
+      "02": "song"
+    },
+    "emotion": {
+      "01": "neutral",
+      "02": "calm",
+      "03": "happy",
+      "04": "sad",
+      "05": "angry",
+      "06": "fearful",
+      "07": "disgust",
+      "08": "surprise"
+    },
+    "intensity": {
+      "01": "normal",
+      "02": "strong"
+    },
+    "statement": {
+      "01": "Kids are talking by the door",
+      "02": "Dogs are sitting by the door"
+    },
+    "repetition": {
+      "01": "first",
+      "02": "second"
+    },
+    "actor": {
+      "genderRule": "odd actor IDs are male, even actor IDs are female"
+    }
+  },
+  "labelMapping": {
+    "happy": {
+      "target": "happy",
+      "targetLabels": {
+        "happy": 1,
+        "anger": 0,
+        "sadness": 0,
+        "surprise": 0,
+        "contempt": 0,
+        "disgust": 0
+      },
+      "trainable": true
+    },
+    "angry": {
+      "target": "anger",
+      "targetLabels": {
+        "happy": 0,
+        "anger": 1,
+        "sadness": 0,
+        "surprise": 0,
+        "contempt": 0,
+        "disgust": 0
+      },
+      "trainable": true
+    },
+    "sad": {
+      "target": "sadness",
+      "targetLabels": {
+        "happy": 0,
+        "anger": 0,
+        "sadness": 1,
+        "surprise": 0,
+        "contempt": 0,
+        "disgust": 0
+      },
+      "trainable": true
+    },
+    "surprise": {
+      "target": "surprise",
+      "targetLabels": {
+        "happy": 0,
+        "anger": 0,
+        "sadness": 0,
+        "surprise": 1,
+        "contempt": 0,
+        "disgust": 0
+      },
+      "trainable": true,
+      "channelAvailability": ["speech"]
+    },
+    "disgust": {
+      "target": "disgust",
+      "targetLabels": {
+        "happy": 0,
+        "anger": 0,
+        "sadness": 0,
+        "surprise": 0,
+        "contempt": 0,
+        "disgust": 1
+      },
+      "trainable": true,
+      "channelAvailability": ["speech"]
+    },
+    "neutral": {
+      "target": "neutral",
+      "targetLabels": {
+        "happy": 0,
+        "anger": 0,
+        "sadness": 0,
+        "surprise": 0,
+        "contempt": 0,
+        "disgust": 0
+      },
+      "trainable": true,
+      "notes": "中性/基线。"
+    },
+    "calm": {
+      "target": "calm",
+      "targetLabels": {
+        "happy": 0,
+        "anger": 0,
+        "sadness": 0,
+        "surprise": 0,
+        "contempt": 0,
+        "disgust": 0
+      },
+      "trainable": true,
+      "notes": "平静基线，可能轻微正 valence。"
+    },
+    "fearful": {
+      "target": "outside_target",
+      "targetLabels": {
+        "happy": 0,
+        "anger": 0,
+        "sadness": 0,
+        "surprise": 0,
+        "contempt": 0,
+        "disgust": 0
+      },
+      "trainable": false,
+      "notes": "暂不映射为 surprise。"
+    }
+  },
+  "missingTargets": {
+    "contempt": {
+      "available": false,
+      "notes": "RAVDESS 没有 contempt 标签，不能训练鄙夷正样本。"
+    }
+  },
+  "recommendedRecordShape": {
+    "sourceDataset": "RAVDESS",
+    "fileName": "",
+    "modality": "audio_video",
+    "channel": "speech",
+    "sourceEmotion": "",
+    "intensity": "normal",
+    "statement": "",
+    "repetition": "",
+    "actorId": 0,
+    "gender": "",
+    "targetLabels": {
+      "happy": 0,
+      "anger": 0,
+      "sadness": 0,
+      "surprise": 0,
+      "contempt": 0,
+      "disgust": 0
+    },
+    "auxiliaryLabels": {
+      "neutral": 0,
+      "calm": 0,
+      "fear": 0
+    },
+    "clipFeatures": {
+      "visualFeatureSequence": [],
+      "audioFeatureSequence": [],
+      "featureStats": {}
+    },
+    "quality": {
+      "trainable": true,
+      "hasVisual": true,
+      "hasAudio": true,
+      "acted": true,
+      "genuineness": null,
+      "goodness": null
+    }
+  },
+  "projectAdjustments": {
+    "audioFeatures": [
+      "pitch_mean",
+      "pitch_variance",
+      "energy_mean",
+      "energy_variance",
+      "speaking_rate",
+      "pause_ratio",
+      "spectral_centroid",
+      "jitter",
+      "shimmer",
+      "voiced_ratio"
+    ],
+    "trainingModes": ["visual_only", "audio_only", "audio_visual_fusion"],
+    "notes": "RAVDESS 是本项目训练声音情绪和音视频融合的关键参考。"
+  }
+}

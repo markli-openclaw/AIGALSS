@@ -1,0 +1,138 @@
+{
+  "version": 1,
+  "source": "CASME II",
+  "paper": "CASME II: An Improved Spontaneous Micro-Expression Database and the Baseline Evaluation",
+  "doi": "10.1371/journal.pone.0086041",
+  "taskType": "spontaneous_micro_expression_recognition",
+  "targetEmotions": ["happy", "anger", "sadness", "surprise", "contempt", "disgust"],
+  "sourceLabels": ["Happiness", "Disgust", "Repression", "Surprise", "Others"],
+  "labelMapping": {
+    "Happiness": {
+      "target": "happy",
+      "targetLabels": {
+        "happy": 1,
+        "anger": 0,
+        "sadness": 0,
+        "surprise": 0,
+        "contempt": 0,
+        "disgust": 0
+      },
+      "trainable": true
+    },
+    "Disgust": {
+      "target": "disgust",
+      "targetLabels": {
+        "happy": 0,
+        "anger": 0,
+        "sadness": 0,
+        "surprise": 0,
+        "contempt": 0,
+        "disgust": 1
+      },
+      "trainable": true
+    },
+    "Surprise": {
+      "target": "surprise",
+      "targetLabels": {
+        "happy": 0,
+        "anger": 0,
+        "sadness": 0,
+        "surprise": 1,
+        "contempt": 0,
+        "disgust": 0
+      },
+      "trainable": true
+    },
+    "Repression": {
+      "target": "auxiliary_state",
+      "targetLabels": {
+        "happy": 0,
+        "anger": 0,
+        "sadness": 0,
+        "surprise": 0,
+        "contempt": 0,
+        "disgust": 0
+      },
+      "trainable": false,
+      "auxiliaryLabels": {
+        "repression": 1
+      },
+      "notes": "压抑/抑制状态，不硬映射六类。"
+    },
+    "Others": {
+      "target": "other",
+      "targetLabels": {
+        "happy": 0,
+        "anger": 0,
+        "sadness": 0,
+        "surprise": 0,
+        "contempt": 0,
+        "disgust": 0
+      },
+      "trainable": false
+    }
+  },
+  "missingTargets": {
+    "anger": {
+      "available": false,
+      "notes": "CASME II 不适合作为愤怒主要来源。"
+    },
+    "sadness": {
+      "available": false,
+      "notes": "CASME II 不适合作为伤心主要来源。"
+    },
+    "contempt": {
+      "available": false,
+      "notes": "CASME II 不适合作为鄙夷主要来源。"
+    }
+  },
+  "microEventSchema": {
+    "frameRate": 200,
+    "durationLimitMs": 500,
+    "requiredFields": ["onsetFrame", "apexFrame", "offsetFrame", "durationMs", "auLabels"],
+    "recommendedWindowsMs": [100, 250, 500, 1000]
+  },
+  "recommendedEventRecord": {
+    "sourceDataset": "CASME II",
+    "subjectId": "",
+    "sampleId": "",
+    "sourceLabel": "",
+    "onsetFrame": 0,
+    "apexFrame": 0,
+    "offsetFrame": 0,
+    "durationMs": 0,
+    "auLabels": [],
+    "targetLabels": {
+      "happy": 0,
+      "anger": 0,
+      "sadness": 0,
+      "surprise": 0,
+      "contempt": 0,
+      "disgust": 0
+    },
+    "auxiliaryLabels": {
+      "repression": 0,
+      "other": 0
+    },
+    "eventFeatures": {
+      "onsetFeatures": {},
+      "apexFeatures": {},
+      "offsetFeatures": {},
+      "deltaOnsetToApex": {},
+      "deltaApexToOffset": {},
+      "peakVelocity": {},
+      "windowStats": {}
+    },
+    "quality": {
+      "trainable": true,
+      "hasAuLabels": true,
+      "highFps": true
+    }
+  },
+  "projectAdjustments": {
+    "databaseLevel": "增加 micro_event 事件层。",
+    "hardwareLevel": "真正微表情采集需要 60fps 以上，理想 120fps/200fps。",
+    "trainingLevel": "训练 onset-apex-offset 差分特征，而不是单帧分类。",
+    "bestFor": ["happy_micro", "disgust_micro", "surprise_micro", "repression_auxiliary"]
+  }
+}

@@ -1,0 +1,328 @@
+{
+  "version": 1,
+  "createdAt": "2026-05-24",
+  "policy": {
+    "rawMedia": "不在本项目内保存或再分发原始图片、视频、音频。",
+    "storage": "统一数据库只保存来源信息、标签映射、面部特征、音频特征、分数和人工标签。",
+    "use": "公开数据集需要按各自许可、申请流程和引用要求使用。影视、短视频和网页素材不直接抓取入库。"
+  },
+  "targetEmotions": {
+    "happy": {
+      "zh": "开心",
+      "synonyms": ["happy", "happiness", "joy", "joyful", "pleased", "smile"],
+      "coreAUs": ["AU6", "AU12"],
+      "subtypes": ["真实开心笑", "礼貌性微笑", "大笑", "尴尬笑", "苦笑", "压抑笑", "讽刺笑", "嘴笑眼不笑"]
+    },
+    "anger": {
+      "zh": "愤怒",
+      "synonyms": ["anger", "angry", "rage", "irritation", "frustration"],
+      "coreAUs": ["AU4", "AU5", "AU7", "AU23", "AU24"],
+      "subtypes": ["压抑愤怒", "明显愤怒", "争吵愤怒", "冷怒", "烦躁", "威胁性凝视"]
+    },
+    "sadness": {
+      "zh": "伤心",
+      "synonyms": ["sad", "sadness", "sorrow", "depressed", "distress"],
+      "coreAUs": ["AU1", "AU4", "AU15"],
+      "subtypes": ["轻微难过", "哭泣前表情", "失落", "委屈", "压抑伤心", "疲惫低落"]
+    },
+    "surprise": {
+      "zh": "吃惊",
+      "synonyms": ["surprise", "surprised", "shock", "startle"],
+      "coreAUs": ["AU1", "AU2", "AU5", "AU25", "AU26"],
+      "subtypes": ["轻微吃惊", "突然惊讶", "震惊", "疑惑性惊讶", "惊喜", "惊吓"]
+    },
+    "contempt": {
+      "zh": "鄙夷",
+      "synonyms": ["contempt", "smirk", "disdain", "sneer", "scorn"],
+      "coreAUs": ["AU14", "unilateral AU12"],
+      "subtypes": ["单侧嘴角上扬", "冷笑", "轻蔑笑", "讽刺表情", "不屑", "嘲弄"]
+    },
+    "disgust": {
+      "zh": "厌恶",
+      "synonyms": ["disgust", "disgusted", "revulsion", "aversion"],
+      "coreAUs": ["AU9", "AU10", "AU16"],
+      "subtypes": ["皱鼻厌恶", "上唇抬起", "嫌弃", "反感", "排斥", "恶心反应"]
+    }
+  },
+  "sources": [
+    {
+      "id": "affectnet",
+      "name": "AffectNet",
+      "type": ["image", "in-the-wild"],
+      "modality": ["face"],
+      "url": "https://arxiv.org/abs/1708.03985",
+      "access": "通常需要按作者/数据集页面流程申请或遵守原始许可。",
+      "scale": "约 45 万人工标注人脸，包含离散情绪和 valence/arousal。",
+      "supports": {
+        "happy": "direct",
+        "anger": "direct",
+        "sadness": "direct",
+        "surprise": "direct",
+        "contempt": "direct",
+        "disgust": "direct"
+      },
+      "role": "六类静态表情基础库，适合作为开心/愤怒/伤心/吃惊/厌恶/鄙夷的图片级参考。"
+    },
+    {
+      "id": "raf_db",
+      "name": "RAF-DB",
+      "type": ["image", "in-the-wild"],
+      "modality": ["face"],
+      "url": "https://www.whdeng.cn/RAF/model1.html",
+      "access": "官方页面提供申请下载流程。",
+      "scale": "约 3 万张真实世界人脸表情图片。",
+      "supports": {
+        "happy": "direct",
+        "anger": "direct",
+        "sadness": "direct",
+        "surprise": "direct",
+        "contempt": "partial",
+        "disgust": "direct"
+      },
+      "role": "真实世界静态表情基础库，适合训练视觉鲁棒性；鄙夷需按具体子集确认。"
+    },
+    {
+      "id": "ferplus",
+      "name": "FERPlus",
+      "type": ["image", "static"],
+      "modality": ["face"],
+      "url": "https://github.com/microsoft/FERPlus",
+      "access": "微软开源标注；需配合 FER2013 原始数据使用。",
+      "scale": "FER2013 的多标注者投票增强标签。",
+      "supports": {
+        "happy": "direct",
+        "anger": "direct",
+        "sadness": "direct",
+        "surprise": "direct",
+        "contempt": "direct",
+        "disgust": "direct"
+      },
+      "role": "适合做多标签/软标签训练参考，尤其符合六维强度输出方向。",
+      "projectFiles": ["docs/ferplus_study_notes.md", "ferplus_mapping.json"]
+    },
+    {
+      "id": "ck_plus",
+      "name": "CK+",
+      "type": ["image_sequence", "lab"],
+      "modality": ["face", "FACS"],
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6793860/",
+      "access": "通常需按 CK+ 原始许可申请。",
+      "scale": "327 个带离散情绪标签的表情序列，含 FACS 信息。",
+      "supports": {
+        "happy": "direct",
+        "anger": "direct",
+        "sadness": "direct",
+        "surprise": "direct",
+        "contempt": "direct",
+        "disgust": "direct"
+      },
+      "role": "小而标准的 FACS 参考库，适合校准动作单元与六类表情的对应关系。",
+      "projectFiles": ["docs/ckplus_study_notes.md", "ckplus_mapping.json"]
+    },
+    {
+      "id": "dfew",
+      "name": "DFEW",
+      "type": ["video", "in-the-wild", "movie"],
+      "modality": ["face"],
+      "url": "https://dfew-dataset.github.io/index.html",
+      "access": "官网公开下载/申请入口，按其条款使用。",
+      "scale": "16,372 个来自电影的动态表情视频片段。",
+      "supports": {
+        "happy": "direct",
+        "anger": "direct",
+        "sadness": "direct",
+        "surprise": "direct",
+        "contempt": "none",
+        "disgust": "direct"
+      },
+      "role": "动态视频基础库，适合训练真实视频中的开心、愤怒、伤心、吃惊、厌恶。",
+      "projectFiles": ["docs/dfew_study_notes.md", "dfew_mapping.json"]
+    },
+    {
+      "id": "ferv39k",
+      "name": "FERV39k",
+      "type": ["video", "in-the-wild", "multi-scene"],
+      "modality": ["face"],
+      "url": "https://openaccess.thecvf.com/content/CVPR2022/html/Wang_FERV39k_A_Large-Scale_Multi-Scene_Dataset_for_Facial_Expression_Recognition_in_CVPR_2022_paper.html",
+      "access": "按论文和项目页要求使用。",
+      "scale": "38,935 个视频片段，覆盖多场景动态表情。",
+      "supports": {
+        "happy": "direct",
+        "anger": "direct",
+        "sadness": "direct",
+        "surprise": "direct",
+        "contempt": "none",
+        "disgust": "direct"
+      },
+      "role": "大规模真实场景视频表情库，适合增强环境、姿态、光照鲁棒性。",
+      "projectFiles": ["docs/ferv39k_study_notes.md", "ferv39k_mapping.json"]
+    },
+    {
+      "id": "mafw",
+      "name": "MAFW",
+      "type": ["video", "audio", "in-the-wild", "compound"],
+      "modality": ["face", "audio"],
+      "url": "https://mafw-database.github.io/MAFW/",
+      "access": "官网提供下载与处理说明，按其条款使用。",
+      "scale": "10,045 个视频音频片段，包含单标签和多标签复合情绪。",
+      "supports": {
+        "happy": "direct",
+        "anger": "direct",
+        "sadness": "direct",
+        "surprise": "direct",
+        "contempt": "direct",
+        "disgust": "direct"
+      },
+      "role": "最接近本项目目标的多模态复合情绪库，适合做六维情绪强度训练参考。",
+      "projectFiles": ["docs/mafw_study_notes.md", "mafw_mapping.json"]
+    },
+    {
+      "id": "ravdess",
+      "name": "RAVDESS",
+      "type": ["audio", "video", "acted"],
+      "modality": ["face", "audio"],
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5955500/",
+      "access": "公开研究数据，按数据集要求引用和使用。",
+      "scale": "24 名演员的音频、视频、音视频情绪表达。",
+      "supports": {
+        "happy": "direct",
+        "anger": "direct",
+        "sadness": "direct",
+        "surprise": "direct",
+        "contempt": "none",
+        "disgust": "direct"
+      },
+      "role": "声音与脸部同步的标准情绪库，适合校准声音特征。",
+      "projectFiles": ["docs/ravdess_study_notes.md", "ravdess_mapping.json"]
+    },
+    {
+      "id": "crema_d",
+      "name": "CREMA-D",
+      "type": ["audio", "video", "acted"],
+      "modality": ["face", "audio"],
+      "url": "https://cheyneycomputerscience.github.io/CREMA-D/",
+      "access": "公开研究数据，按数据集要求引用和使用。",
+      "scale": "7,442 个音视频片段，91 名演员。",
+      "supports": {
+        "happy": "direct",
+        "anger": "direct",
+        "sadness": "direct",
+        "surprise": "none",
+        "contempt": "none",
+        "disgust": "direct"
+      },
+      "role": "适合训练开心、愤怒、伤心、厌恶的声音/音视频基础特征。",
+      "projectFiles": ["docs/cremad_study_notes.md", "cremad_mapping.json"]
+    },
+    {
+      "id": "meld",
+      "name": "MELD",
+      "type": ["video", "audio", "text", "dialogue"],
+      "modality": ["face", "audio", "text"],
+      "url": "https://arxiv.org/abs/1810.02508",
+      "access": "按 MELD 数据集许可使用。",
+      "scale": "13,000+ 对话片段，来自多方会话。",
+      "supports": {
+        "happy": "direct",
+        "anger": "direct",
+        "sadness": "direct",
+        "surprise": "direct",
+        "contempt": "none",
+        "disgust": "direct"
+      },
+      "role": "对话场景多模态库，适合未来加入语义和上下文。"
+    },
+    {
+      "id": "iemocap",
+      "name": "IEMOCAP",
+      "type": ["video", "audio", "text", "motion_capture"],
+      "modality": ["face", "audio", "text"],
+      "url": "https://sail.usc.edu/iemocap/",
+      "access": "通常需要通过 USC SAIL 申请。",
+      "scale": "多模态双人互动情绪语料。",
+      "supports": {
+        "happy": "direct",
+        "anger": "direct",
+        "sadness": "direct",
+        "surprise": "direct",
+        "contempt": "none",
+        "disgust": "partial"
+      },
+      "role": "适合训练语音、上下文和人际互动中的情绪特征。"
+    },
+    {
+      "id": "casme_ii",
+      "name": "CASME II",
+      "type": ["micro_expression", "high_fps", "lab"],
+      "modality": ["face", "FACS"],
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3903513/",
+      "access": "按中科院心理所数据集要求申请或使用。",
+      "scale": "247 个自发微表情样本，200 fps，带 AU 和情绪标签。",
+      "supports": {
+        "happy": "direct",
+        "anger": "none",
+        "sadness": "partial",
+        "surprise": "direct",
+        "contempt": "none",
+        "disgust": "direct"
+      },
+      "role": "微表情动作单元参考库，适合校准短时面部变化。",
+      "projectFiles": ["docs/casme2_study_notes.md", "casme2_mapping.json"]
+    },
+    {
+      "id": "casme3",
+      "name": "CAS(ME)^3",
+      "type": ["micro_expression", "macro_expression", "depth"],
+      "modality": ["face", "depth"],
+      "url": "https://english.cas.cn/newsroom/news--archives/2022/research-news/202205/t20220516_1125084.shtml",
+      "access": "按论文/机构要求申请。",
+      "scale": "约 80 小时视频、800 万帧、1,109 个微表情、3,490 个宏表情。",
+      "supports": {
+        "happy": "partial",
+        "anger": "partial",
+        "sadness": "partial",
+        "surprise": "partial",
+        "contempt": "partial",
+        "disgust": "partial"
+      },
+      "role": "大规模微/宏表情参考库，适合作为后期高质量研究数据来源。"
+    },
+    {
+      "id": "samm",
+      "name": "SAMM",
+      "type": ["micro_expression", "high_fps", "lab"],
+      "modality": ["face", "FACS"],
+      "url": "https://arxiv.org/abs/1911.01519",
+      "access": "按数据集原始条款申请或使用。",
+      "scale": "自发微表情数据，200 fps，含 onset/apex/offset 标注。",
+      "supports": {
+        "happy": "direct",
+        "anger": "direct",
+        "sadness": "direct",
+        "surprise": "direct",
+        "contempt": "direct",
+        "disgust": "direct"
+      },
+      "role": "长视频微/宏表情 spotting 与 recognition 参考库，适合设计连续视频事件检测。",
+      "projectFiles": ["docs/samm_long_study_notes.md", "samm_long_mapping.json"]
+    },
+    {
+      "id": "smic",
+      "name": "SMIC",
+      "type": ["micro_expression", "high_fps"],
+      "modality": ["face"],
+      "url": "https://www.oulu.fi/en/university/faculties-and-units/faculty-information-technology-and-electrical-engineering/center-for-machine-vision-and-signal-analysis",
+      "access": "按奥卢大学/数据集原始流程申请。",
+      "scale": "约 164 个自发微表情视频。",
+      "supports": {
+        "happy": "partial",
+        "anger": "partial",
+        "sadness": "partial",
+        "surprise": "direct",
+        "contempt": "none",
+        "disgust": "partial"
+      },
+      "role": "微表情二级参考库，适合做正/负/惊讶类别的迁移。"
+    }
+  ]
+}

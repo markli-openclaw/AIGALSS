@@ -1,0 +1,167 @@
+{
+  "version": 1,
+  "source": "FERV39k",
+  "paper": "FERV39k: A Large-Scale Multi-Scene Dataset for Facial Expression Recognition in Videos",
+  "projectPage": "https://wangyanckxx.github.io/Proj_CVPR2022_FERV39k.html",
+  "repository": "https://github.com/wangyanckxx/FERV39k",
+  "taskType": "multi_scene_dynamic_facial_expression_recognition",
+  "targetEmotions": ["happy", "anger", "sadness", "surprise", "contempt", "disgust"],
+  "sourceLabels": ["Happy", "Sad", "Surprise", "Fear", "Angry", "Disgust", "Neutral"],
+  "labelMapping": {
+    "Happy": {
+      "target": "happy",
+      "targetLabels": {
+        "happy": 1,
+        "anger": 0,
+        "sadness": 0,
+        "surprise": 0,
+        "contempt": 0,
+        "disgust": 0
+      },
+      "trainable": true
+    },
+    "Sad": {
+      "target": "sadness",
+      "targetLabels": {
+        "happy": 0,
+        "anger": 0,
+        "sadness": 1,
+        "surprise": 0,
+        "contempt": 0,
+        "disgust": 0
+      },
+      "trainable": true
+    },
+    "Surprise": {
+      "target": "surprise",
+      "targetLabels": {
+        "happy": 0,
+        "anger": 0,
+        "sadness": 0,
+        "surprise": 1,
+        "contempt": 0,
+        "disgust": 0
+      },
+      "trainable": true
+    },
+    "Fear": {
+      "target": "outside_target",
+      "targetLabels": {
+        "happy": 0,
+        "anger": 0,
+        "sadness": 0,
+        "surprise": 0,
+        "contempt": 0,
+        "disgust": 0
+      },
+      "trainable": false,
+      "notes": "不直接映射为吃惊。"
+    },
+    "Angry": {
+      "target": "anger",
+      "targetLabels": {
+        "happy": 0,
+        "anger": 1,
+        "sadness": 0,
+        "surprise": 0,
+        "contempt": 0,
+        "disgust": 0
+      },
+      "trainable": true
+    },
+    "Disgust": {
+      "target": "disgust",
+      "targetLabels": {
+        "happy": 0,
+        "anger": 0,
+        "sadness": 0,
+        "surprise": 0,
+        "contempt": 0,
+        "disgust": 1
+      },
+      "trainable": true
+    },
+    "Neutral": {
+      "target": "neutral",
+      "targetLabels": {
+        "happy": 0,
+        "anger": 0,
+        "sadness": 0,
+        "surprise": 0,
+        "contempt": 0,
+        "disgust": 0
+      },
+      "trainable": true,
+      "notes": "中性/基线样本。"
+    }
+  },
+  "missingTargets": {
+    "contempt": {
+      "available": false,
+      "notes": "FERV39k 没有 Contempt 标签，不能训练鄙夷正样本。"
+    }
+  },
+  "sceneSchema": {
+    "scenarioCount": 4,
+    "sceneCount": 22,
+    "descriptorCount": 26,
+    "recommendedFields": {
+      "scenario": "",
+      "sceneType": "",
+      "fineGrainedDescriptor": "",
+      "sourceGenre": "",
+      "sourceContext": ""
+    }
+  },
+  "recommendedClipRecord": {
+    "sourceDataset": "FERV39k",
+    "clipId": "",
+    "sourceLabel": "",
+    "scene": {
+      "scenario": "",
+      "sceneType": "",
+      "fineGrainedDescriptor": "",
+      "sourceGenre": "",
+      "sourceContext": ""
+    },
+    "targetLabels": {
+      "happy": 0,
+      "anger": 0,
+      "sadness": 0,
+      "surprise": 0,
+      "contempt": 0,
+      "disgust": 0
+    },
+    "auxiliaryLabels": {
+      "neutral": 0,
+      "fear": 0
+    },
+    "clipFeatures": {
+      "frameCount": 0,
+      "sampledFrames": 16,
+      "visualFeatureSequence": [],
+      "featureStats": {}
+    },
+    "quality": {
+      "trainable": true,
+      "validFaceRate": 0,
+      "hasSceneLabel": true,
+      "hasContemptLabel": false
+    }
+  },
+  "evaluation": {
+    "recommendedMetrics": ["UAR", "WAR"],
+    "recommendedValidation": ["random_split", "cross_scene_split"],
+    "notes": "跨场景验证比随机验证更能评估真实泛化能力。"
+  },
+  "licenseNotes": {
+    "researchOnly": true,
+    "noRedistribution": true,
+    "noCommercialUse": true
+  },
+  "projectAdjustments": {
+    "databaseLevel": "增加场景层级字段。",
+    "trainingLevel": "支持片段级时序模型和跨场景验证。",
+    "thresholdLevel": "未来支持 scene-aware threshold。"
+  }
+}

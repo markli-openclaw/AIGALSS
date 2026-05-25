@@ -1,0 +1,243 @@
+{
+  "version": "2.0.0",
+  "createdAt": "2026-05-24T00:00:00.000Z",
+  "metadata": {
+    "project": "AI Glasses Emotion Database",
+    "storagePolicy": {
+      "rawVideoStored": false,
+      "rawAudioStored": false,
+      "rawImageStored": false,
+      "featureOnly": true,
+      "notes": "Only structured features and labels are stored."
+    },
+    "targetEmotions": ["happy", "anger", "sadness", "surprise", "contempt", "disgust"],
+    "schemaNotes": "V2 supports clip/session, frame features, audio features, AU evidence, events, scene metadata, and six-dimensional emotion targets."
+  },
+  "sources": [
+    {
+      "sourceId": "self-collection-phone-001",
+      "sourceType": "self_collected",
+      "sourceName": "Phone outdoor prototype collection",
+      "license": {
+        "name": "private_research",
+        "researchOnly": true,
+        "commercialUseAllowed": false,
+        "redistributionAllowed": false,
+        "derivedDataRestrictions": "Private prototype data."
+      },
+      "notes": "No raw media is stored."
+    }
+  ],
+  "clips": [
+    {
+      "clipId": "clip-example-001",
+      "sourceId": "self-collection-phone-001",
+      "createdAt": "2026-05-24T00:00:00.000Z",
+      "sourceRef": {
+        "externalId": "",
+        "fileName": "",
+        "datasetSplit": "unknown",
+        "fold": null,
+        "sourceNote": "example outdoor dialogue"
+      },
+      "scene": {
+        "scenario": "DailyLife",
+        "sceneType": "dialogue",
+        "sourceGenre": "self_collected",
+        "sourceContext": "outdoor conversation",
+        "locationType": "outdoor",
+        "lighting": "normal",
+        "noiseLevel": "normal",
+        "crowdLevel": "few"
+      },
+      "device": {
+        "deviceType": "phone",
+        "deviceName": "prototype phone",
+        "cameraFps": 30,
+        "audioSampleRate": 48000,
+        "processingDevice": "phone",
+        "captureMode": "realtime_camera"
+      },
+      "subject": {
+        "subjectId": "unknown",
+        "actorId": "",
+        "gender": "",
+        "ageRange": "",
+        "raceEthnicity": "",
+        "isActor": null,
+        "isKnownPerson": null,
+        "notes": ""
+      },
+      "quality": {
+        "trainable": true,
+        "faceRate": 0.95,
+        "audioRate": 0.88,
+        "validFrameCount": 95,
+        "totalFrameCount": 100,
+        "labelConfidence": null,
+        "agreement": null,
+        "genuineness": null,
+        "uncertain": false,
+        "mixedEmotion": true,
+        "nonFace": false,
+        "hasAudio": true,
+        "hasVisual": true,
+        "qualityLevel": "good"
+      },
+      "labels": {
+        "target": {
+          "happy": 0.2,
+          "anger": 0,
+          "sadness": 0,
+          "surprise": 0.1,
+          "contempt": 0,
+          "disgust": 0
+        },
+        "auxiliary": {
+          "neutral": 0.7,
+          "calm": 0.4,
+          "fear": 0,
+          "anxiety": 0,
+          "helplessness": 0,
+          "disappointment": 0,
+          "repression": 0,
+          "unknown": 0
+        },
+        "valenceArousal": {
+          "valence": 0.2,
+          "arousal": 0.1
+        },
+        "sourceLabel": "",
+        "sourceDistribution": {},
+        "human": {
+          "labelerId": "",
+          "target": {
+            "happy": 0.2,
+            "anger": 0,
+            "sadness": 0,
+            "surprise": 0.1,
+            "contempt": 0,
+            "disgust": 0
+          },
+          "auxiliary": {
+            "neutral": 0.7
+          },
+          "confidence": 0.6,
+          "description": {
+            "zh": "平静对白，轻微微笑。",
+            "en": "Calm dialogue with a slight smile."
+          },
+          "updatedAt": "2026-05-24T00:00:00.000Z"
+        }
+      },
+      "clipFeatures": {
+        "sampledFrames": 16,
+        "durationMs": 3333,
+        "visualStats": {},
+        "audioStats": {},
+        "scoreStats": {},
+        "sceneStats": {}
+      },
+      "frames": [
+        {
+          "frameIndex": 0,
+          "timeMs": 0,
+          "faceDetected": true,
+          "features": {
+            "eyeOpen": 0.06,
+            "mouthOpen": 0.02,
+            "mouthWidth": 0.32,
+            "mouthCornerLift": 0.01,
+            "mouthAsymmetry": 0.002,
+            "upperLipRaise": 0.001,
+            "noseWrinkle": 0.001,
+            "browLeft": 0.11,
+            "browRight": 0.11,
+            "browCenter": 0.04,
+            "jawDrop": 0.2,
+            "headTurn": 0.03,
+            "gazeBalance": 0.01,
+            "baselineDelta": {}
+          },
+          "audio": {
+            "level": 0.02,
+            "pitch": 145,
+            "pitchChange": 0.05,
+            "stress": 12,
+            "pitchMean": 145,
+            "pitchVariance": 10,
+            "energyMean": 0.02,
+            "energyVariance": 0.001,
+            "speakingRate": null,
+            "pauseRatio": null,
+            "spectralCentroid": null,
+            "jitter": null,
+            "shimmer": null,
+            "voicedRatio": null
+          },
+          "auEvidence": {
+            "AU12": 0.2,
+            "AU6": 0.1,
+            "AU14": 0,
+            "AU9": 0,
+            "AU10": 0
+          },
+          "scores": {
+            "happy": 0.2,
+            "anger": 0,
+            "sadness": 0,
+            "surprise": 0.1,
+            "contempt": 0,
+            "disgust": 0
+          },
+          "landmarks": null
+        }
+      ],
+      "events": [
+        {
+          "eventId": "event-example-001",
+          "eventType": "macro",
+          "onsetFrame": 0,
+          "apexFrame": 5,
+          "offsetFrame": 12,
+          "durationMs": 400,
+          "auEvidence": {
+            "AU12": 0.3,
+            "AU6": 0.1
+          },
+          "target": {
+            "happy": 0.3,
+            "anger": 0,
+            "sadness": 0,
+            "surprise": 0,
+            "contempt": 0,
+            "disgust": 0
+          },
+          "auxiliary": {
+            "neutral": 0.5
+          },
+          "eventFeatures": {
+            "onsetFeatures": {},
+            "apexFeatures": {},
+            "offsetFeatures": {},
+            "deltaOnsetToApex": {},
+            "deltaApexToOffset": {},
+            "velocity": {},
+            "windowStats": {}
+          },
+          "spotting": {
+            "confidence": 0.5,
+            "method": "rule_v1"
+          }
+        }
+      ],
+      "splits": {
+        "randomSplit": "unknown",
+        "crossSceneSplit": "unknown",
+        "crossSubjectSplit": "unknown",
+        "crossSourceSplit": "unknown"
+      },
+      "notes": "Example record for schema guidance."
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>表情数据库管理</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <meta name="theme-color" content="#081013" />
+    <link rel="stylesheet" href="./manager.css" />
+    <link rel="stylesheet" href="./pwa.css" />
+  </head>
+  <body>
+    <main class="manager">
+      <header class="header">
+        <div>
+          <p class="eyebrow">数据清洗</p>
+          <h1>表情数据库管理</h1>
+        </div>
+        <nav>
+          <a href="./index.html">实时测试</a>
+          <a href="./capture.html">数据库采集</a>
+          <a href="./labeler.html">人工标签</a>
+          <a href="./sources.html">样本来源</a>
+          <a href="./analyzer.html">视频分析</a>
+          <a href="./inspector.html">数据检查</a>
+        </nav>
+      </header>
+
+      <section class="toolbar">
+        <button id="loadLocal" type="button">读取本地数据库</button>
+        <label class="file-button">
+          导入 JSON
+          <input id="jsonFiles" type="file" accept="application/json,.json" multiple />
+        </label>
+        <button id="exportJson" type="button">导出筛选 JSON</button>
+        <button id="exportCsv" type="button">导出筛选 CSV</button>
+      </section>
+
+      <p id="status">等待读取数据</p>
+
+      <section class="summary" aria-label="summary">
+        <div>
+          <span>总数据</span>
+          <strong id="totalRows">0</strong>
+        </div>
+        <div>
+          <span>人脸检测率</span>
+          <strong id="faceRate">0%</strong>
+        </div>
+        <div>
+          <span>音频有效率</span>
+          <strong id="audioRate">0%</strong>
+        </div>
+        <div>
+          <span>采集批次</span>
+          <strong id="sessionCount">0</strong>
+        </div>
+      </section>
+
+      <section class="filters">
+        <label>
+          <span>来源</span>
+          <select id="sourceFilter"></select>
+        </label>
+        <label>
+          <span>主表情</span>
+          <select id="emotionFilter">
+            <option value="all">全部</option>
+            <option value="happy">开心</option>
+            <option value="anger">愤怒</option>
+            <option value="sadness">伤心</option>
+            <option value="surprise">吃惊</option>
+            <option value="contempt">鄙夷</option>
+            <option value="disgust">厌恶</option>
+          </select>
+        </label>
+        <label>
+          <span>最低分数</span>
+          <input id="minScore" type="number" min="0" max="100" value="0" />
+        </label>
+        <label class="check">
+          <input id="faceOnly" type="checkbox" checked />
+          <span>只保留人脸帧</span>
+        </label>
+      </section>
+
+      <section class="report">
+        <div class="report-title">
+          <h2>批次质量</h2>
+          <button id="removeBad" type="button">从视图移除低质量批次</button>
+        </div>
+        <div id="sessions" class="sessions"></div>
+      </section>
+
+      <section class="report">
+        <h2>六类分布</h2>
+        <div id="emotionStats" class="emotion-stats"></div>
+      </section>
+    </main>
+
+    <script src="./pwa.js"></script>
+    <script src="./manager.js"></script>
+  </body>
+</html>

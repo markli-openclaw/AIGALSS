@@ -1,0 +1,242 @@
+{
+  "version": 1,
+  "source": "CREMA-D",
+  "repository": "https://github.com/CheyneyComputerScience/CREMA-D",
+  "paper": "CREMA-D: Crowd-sourced Emotional Multimodal Actors Dataset",
+  "license": ["ODbL-1.0", "DbCL-1.0"],
+  "targetEmotions": ["happy", "anger", "sadness", "surprise", "contempt", "disgust"],
+  "filenamePattern": "ActorID_Sentence_Emotion_Level.ext",
+  "emotionCodes": {
+    "ANG": "anger",
+    "DIS": "disgust",
+    "FEA": "fear",
+    "HAP": "happy",
+    "NEU": "neutral",
+    "SAD": "sadness"
+  },
+  "levelCodes": {
+    "LO": {
+      "label": "low",
+      "value": 0.2
+    },
+    "MD": {
+      "label": "medium",
+      "value": 0.5
+    },
+    "HI": {
+      "label": "high",
+      "value": 0.8
+    },
+    "XX": {
+      "label": "unspecified",
+      "value": null
+    }
+  },
+  "sentenceCodes": {
+    "IEO": "It's eleven o'clock",
+    "TIE": "That is exactly what happened",
+    "IOM": "I'm on my way to the meeting",
+    "IWW": "I wonder what this is about",
+    "TAI": "The airplane is almost full",
+    "MTI": "Maybe tomorrow it will be cold",
+    "IWL": "I would like a new alarm clock",
+    "ITH": "I think I have a doctor's appointment",
+    "DFA": "Don't forget a jacket",
+    "ITS": "I think I've seen this before",
+    "TSI": "The surface is slick",
+    "WSI": "We'll stop in a couple of minutes"
+  },
+  "labelMapping": {
+    "happy": {
+      "target": "happy",
+      "targetLabels": {
+        "happy": 1,
+        "anger": 0,
+        "sadness": 0,
+        "surprise": 0,
+        "contempt": 0,
+        "disgust": 0
+      },
+      "trainable": true
+    },
+    "anger": {
+      "target": "anger",
+      "targetLabels": {
+        "happy": 0,
+        "anger": 1,
+        "sadness": 0,
+        "surprise": 0,
+        "contempt": 0,
+        "disgust": 0
+      },
+      "trainable": true
+    },
+    "sadness": {
+      "target": "sadness",
+      "targetLabels": {
+        "happy": 0,
+        "anger": 0,
+        "sadness": 1,
+        "surprise": 0,
+        "contempt": 0,
+        "disgust": 0
+      },
+      "trainable": true
+    },
+    "disgust": {
+      "target": "disgust",
+      "targetLabels": {
+        "happy": 0,
+        "anger": 0,
+        "sadness": 0,
+        "surprise": 0,
+        "contempt": 0,
+        "disgust": 1
+      },
+      "trainable": true
+    },
+    "neutral": {
+      "target": "neutral",
+      "targetLabels": {
+        "happy": 0,
+        "anger": 0,
+        "sadness": 0,
+        "surprise": 0,
+        "contempt": 0,
+        "disgust": 0
+      },
+      "trainable": true
+    },
+    "fear": {
+      "target": "outside_target",
+      "targetLabels": {
+        "happy": 0,
+        "anger": 0,
+        "sadness": 0,
+        "surprise": 0,
+        "contempt": 0,
+        "disgust": 0
+      },
+      "trainable": false,
+      "notes": "暂不映射到 surprise。"
+    }
+  },
+  "missingTargets": {
+    "surprise": {
+      "available": false,
+      "notes": "CREMA-D 无 surprise 标签。"
+    },
+    "contempt": {
+      "available": false,
+      "notes": "CREMA-D 无 contempt 标签。"
+    }
+  },
+  "voteFiles": {
+    "tabulatedVotes": {
+      "file": "processedResults/tabulatedVotes.csv",
+      "use": "多标注者投票分布、agreement、平均情绪响应。",
+      "columns": [
+        "A",
+        "D",
+        "F",
+        "H",
+        "N",
+        "S",
+        "numResponses",
+        "agreement",
+        "emoVote",
+        "meanEmoResp",
+        "meanAngerResp",
+        "meanDisgustResp",
+        "meanFearResp",
+        "meanHappyResp",
+        "meanNeutralResp",
+        "meanSadResp"
+      ]
+    },
+    "summaryTable": {
+      "file": "processedResults/summaryTable.csv",
+      "use": "VoiceVote/FaceVote/MultiModalVote 三路标签和强度。",
+      "importantColumns": [
+        "VoiceVote",
+        "VoiceLevel",
+        "FaceVote",
+        "FaceLevel",
+        "MultiModalVote",
+        "MultiModalLevel"
+      ]
+    },
+    "demographics": {
+      "file": "VideoDemographics.csv",
+      "use": "演员年龄、性别、种族、族裔，用于偏差评估。"
+    }
+  },
+  "recommendedRecordShape": {
+    "sourceDataset": "CREMA-D",
+    "fileName": "",
+    "actorId": "",
+    "sentenceCode": "",
+    "sentenceText": "",
+    "sourceEmotionCode": "",
+    "sourceEmotion": "",
+    "sourceLevelCode": "",
+    "sourceLevel": "",
+    "sourceLevelValue": null,
+    "actor": {
+      "age": null,
+      "sex": "",
+      "race": "",
+      "ethnicity": ""
+    },
+    "sourceVotes": {
+      "anger": 0,
+      "disgust": 0,
+      "fear": 0,
+      "happy": 0,
+      "neutral": 0,
+      "sadness": 0,
+      "numResponses": 0,
+      "agreement": 0
+    },
+    "channelVotes": {
+      "audio": {},
+      "visual": {},
+      "fusion": {}
+    },
+    "targetLabels": {
+      "happy": 0,
+      "anger": 0,
+      "sadness": 0,
+      "surprise": 0,
+      "contempt": 0,
+      "disgust": 0
+    },
+    "auxiliaryLabels": {
+      "neutral": 0,
+      "fear": 0
+    },
+    "clipFeatures": {
+      "visualFeatureSequence": [],
+      "audioFeatureSequence": [],
+      "featureStats": {}
+    },
+    "quality": {
+      "trainable": true,
+      "agreement": 0,
+      "hasAudio": true,
+      "hasVisual": true,
+      "acted": true
+    }
+  },
+  "conversionRules": {
+    "softLabels": "使用投票计数 / numResponses 转成软标签。",
+    "agreementWeight": "agreement 可作为训练样本权重。",
+    "channelSpecificTraining": "VoiceVote 训练 audio-only，FaceVote 训练 visual-only，MultiModalVote 训练 fusion。",
+    "levelAsIntensity": "LO/MD/HI 映射为 0.2/0.5/0.8，XX 保留为 null。"
+  },
+  "projectAdjustments": {
+    "trainingModes": ["audio_only", "visual_only", "audio_visual_fusion"],
+    "notFor": ["surprise_positive", "contempt_positive"],
+    "bestFor": ["audio_emotion", "emotion_intensity", "agreement_weighting", "fusion_validation"]
+  }
+}

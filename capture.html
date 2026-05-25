@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>视频音频采集数据库</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <meta name="theme-color" content="#081013" />
+    <link rel="stylesheet" href="./capture.css" />
+    <link rel="stylesheet" href="./pwa.css" />
+  </head>
+  <body>
+    <main class="capture">
+      <header class="header">
+        <div>
+          <p class="eyebrow">数据库采集</p>
+          <h1>视频与音频特征采集</h1>
+        </div>
+        <nav>
+          <a href="./index.html">实时测试</a>
+          <a href="./manager.html">数据库管理</a>
+          <a href="./labeler.html">人工标签</a>
+          <a href="./sources.html">样本来源</a>
+          <a href="./analyzer.html">视频分析</a>
+          <a href="./inspector.html">数据检查</a>
+        </nav>
+      </header>
+
+      <section class="workspace">
+        <section class="preview">
+          <video id="captureVideo" playsinline muted autoplay></video>
+          <canvas id="captureCanvas"></canvas>
+          <div id="emptyState" class="empty-state">点击“开始采集”，选择正在播放视频的浏览器标签页或窗口</div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">V2 采集</p>
+              <h2>场景与设备</h2>
+            </div>
+            <div class="preset-row">
+              <button id="applyIndoorPreset" class="preset-button" type="button">室内预设</button>
+              <button id="applyOutdoorPreset" class="preset-button" type="button">户外预设</button>
+            </div>
+          </div>
+
+          <div class="meta-grid">
+            <label class="field">
+              <span>来源备注</span>
+              <input id="sourceNote" type="text" placeholder="例如：公开授权视频 / 自有素材 / 第 1 批测试" />
+            </label>
+
+            <label class="field">
+              <span>场景类型</span>
+              <select id="scenario">
+                <option value="DailyLife">日常</option>
+                <option value="Outdoor">户外</option>
+                <option value="Work">工作</option>
+                <option value="School">学校</option>
+                <option value="Interview">访谈</option>
+                <option value="Drama" selected>影视</option>
+                <option value="Medical">医疗</option>
+                <option value="Other">其他</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>镜头内容</span>
+              <select id="sceneType">
+                <option value="dialogue" selected>对话</option>
+                <option value="conversation">聊天</option>
+                <option value="reaction">反应</option>
+                <option value="walking">行走</option>
+                <option value="interview">采访</option>
+                <option value="conflict">冲突</option>
+                <option value="neutral">平静</option>
+                <option value="other">其他</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>来源类别</span>
+              <select id="sourceGenre">
+                <option value="self_collected" selected>自采</option>
+                <option value="tv_drama">电视剧</option>
+                <option value="movie">电影</option>
+                <option value="short_video">短视频</option>
+                <option value="public_dataset">公开数据集</option>
+                <option value="other">其他</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>场景说明</span>
+              <input id="sourceContext" type="text" placeholder="例如：家庭对话 / 地铁 / 路边 / 舞台" />
+            </label>
+
+            <label class="field">
+              <span>地点</span>
+              <select id="locationType">
+                <option value="indoor" selected>室内</option>
+                <option value="outdoor">户外</option>
+                <option value="vehicle">车内</option>
+                <option value="unknown">未知</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>光照</span>
+              <select id="lighting">
+                <option value="bright">明亮</option>
+                <option value="normal" selected>正常</option>
+                <option value="dim">偏暗</option>
+                <option value="backlit">逆光</option>
+                <option value="mixed">混合</option>
+                <option value="unknown">未知</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>噪声</span>
+              <select id="noiseLevel">
+                <option value="quiet">安静</option>
+                <option value="normal" selected>正常</option>
+                <option value="noisy">嘈杂</option>
+                <option value="very_noisy">很吵</option>
+                <option value="unknown">未知</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>人群</span>
+              <select id="crowdLevel">
+                <option value="single">单人</option>
+                <option value="few" selected>少量</option>
+                <option value="crowded">拥挤</option>
+                <option value="unknown">未知</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>采集设备</span>
+              <select id="deviceType">
+                <option value="screen_capture" selected>屏幕采集</option>
+                <option value="phone">手机</option>
+                <option value="prototype_glasses">眼镜样机</option>
+                <option value="webcam">摄像头</option>
+                <option value="public_dataset">公开数据集</option>
+                <option value="unknown">未知</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>设备名称</span>
+              <input id="deviceName" type="text" placeholder="例如：Chrome 桌面、手机摄像头、AIGALSS 样机" />
+            </label>
+
+            <label class="field">
+              <span>处理设备</span>
+              <select id="processingDevice">
+                <option value="desktop" selected>电脑</option>
+                <option value="phone">手机</option>
+                <option value="cloud">云端</option>
+                <option value="unknown">未知</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>采集模式</span>
+              <select id="captureMode">
+                <option value="screen_capture" selected>屏幕采集</option>
+                <option value="realtime_camera">实时摄像头</option>
+                <option value="video_import">视频导入</option>
+                <option value="dataset_import">数据集导入</option>
+                <option value="unknown">未知</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>主体编号</span>
+              <input id="subjectId" type="text" placeholder="例如：unknown / person-01 / actor-03" />
+            </label>
+
+            <label class="field">
+              <span>主体备注</span>
+              <input id="subjectNotes" type="text" placeholder="例如：熟人 / 路人 / 演员 / 未知" />
+            </label>
+          </div>
+
+          <div class="control-strip">
+            <label class="check">
+              <input id="saveLandmarks" type="checkbox" />
+              <span>保存 468 点坐标</span>
+            </label>
+
+            <label class="field compact">
+              <span>采样帧率</span>
+              <select id="sampleRate">
+                <option value="2">2 fps</option>
+                <option value="5" selected>5 fps</option>
+                <option value="10">10 fps</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="button-row">
+            <button id="startCapture" type="button">开始采集</button>
+            <button id="stopCapture" type="button">停止</button>
+          </div>
+
+          <p id="status">等待开始</p>
+
+          <div class="stats">
+            <div>
+              <span>本次帧数</span>
+              <strong id="sessionFrames">0</strong>
+            </div>
+            <div>
+              <span>人脸帧</span>
+              <strong id="faceFrames">0</strong>
+            </div>
+            <div>
+              <span>数据库</span>
+              <strong id="dbCount">0</strong>
+            </div>
+            <div>
+              <span>音频</span>
+              <strong id="audioState">未接入</strong>
+            </div>
+          </div>
+
+          <div class="emotions">
+            <div class="emotion emotion-happy">
+              <span>开心</span>
+              <strong id="happyValue">0</strong>
+            </div>
+            <div class="emotion emotion-anger">
+              <span>愤怒</span>
+              <strong id="angerValue">0</strong>
+            </div>
+            <div class="emotion emotion-sadness">
+              <span>伤心</span>
+              <strong id="sadnessValue">0</strong>
+            </div>
+            <div class="emotion emotion-surprise">
+              <span>吃惊</span>
+              <strong id="surpriseValue">0</strong>
+            </div>
+            <div class="emotion emotion-contempt">
+              <span>鄙夷</span>
+              <strong id="contemptValue">0</strong>
+            </div>
+            <div class="emotion emotion-disgust">
+              <span>厌恶</span>
+              <strong id="disgustValue">0</strong>
+            </div>
+          </div>
+
+          <div class="button-row export-row">
+            <button id="exportJson" type="button">导出 JSON</button>
+            <button id="exportV2Json" type="button">导出 V2 JSON</button>
+            <button id="exportCsv" type="button">导出 CSV</button>
+          </div>
+
+          <button id="clearDb" class="danger" type="button">清空本地数据库</button>
+        </section>
+      </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh/face_mesh.js" crossorigin="anonymous"></script>
+    <script src="./pwa.js"></script>
+    <script src="./capture.js"></script>
+  </body>
+</html>

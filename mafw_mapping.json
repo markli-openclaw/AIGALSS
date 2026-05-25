@@ -1,0 +1,249 @@
+{
+  "version": 1,
+  "source": "MAFW",
+  "homepage": "https://mafw-database.github.io/MAFW/",
+  "paper": "MAFW: A Large-scale, Multi-modal, Compound Affective Database for Dynamic Facial Expression Recognition in the Wild",
+  "taskType": "multi_modal_compound_dynamic_facial_expression",
+  "targetEmotions": ["happy", "anger", "sadness", "surprise", "contempt", "disgust"],
+  "sourceSingleLabels": [
+    "Anger",
+    "Disgust",
+    "Fear",
+    "Happiness",
+    "Sadness",
+    "Surprise",
+    "Contempt",
+    "Anxiety",
+    "Helplessness",
+    "Disappointment",
+    "Neutral"
+  ],
+  "labelMapping": {
+    "Happiness": {
+      "target": "happy",
+      "targetLabels": {
+        "happy": 1,
+        "anger": 0,
+        "sadness": 0,
+        "surprise": 0,
+        "contempt": 0,
+        "disgust": 0
+      },
+      "trainable": true
+    },
+    "Anger": {
+      "target": "anger",
+      "targetLabels": {
+        "happy": 0,
+        "anger": 1,
+        "sadness": 0,
+        "surprise": 0,
+        "contempt": 0,
+        "disgust": 0
+      },
+      "trainable": true
+    },
+    "Sadness": {
+      "target": "sadness",
+      "targetLabels": {
+        "happy": 0,
+        "anger": 0,
+        "sadness": 1,
+        "surprise": 0,
+        "contempt": 0,
+        "disgust": 0
+      },
+      "trainable": true
+    },
+    "Surprise": {
+      "target": "surprise",
+      "targetLabels": {
+        "happy": 0,
+        "anger": 0,
+        "sadness": 0,
+        "surprise": 1,
+        "contempt": 0,
+        "disgust": 0
+      },
+      "trainable": true
+    },
+    "Contempt": {
+      "target": "contempt",
+      "targetLabels": {
+        "happy": 0,
+        "anger": 0,
+        "sadness": 0,
+        "surprise": 0,
+        "contempt": 1,
+        "disgust": 0
+      },
+      "trainable": true,
+      "notes": "MAFW 是动态视频数据中补足鄙夷样本的重要来源。"
+    },
+    "Disgust": {
+      "target": "disgust",
+      "targetLabels": {
+        "happy": 0,
+        "anger": 0,
+        "sadness": 0,
+        "surprise": 0,
+        "contempt": 0,
+        "disgust": 1
+      },
+      "trainable": true
+    },
+    "Neutral": {
+      "target": "neutral",
+      "targetLabels": {
+        "happy": 0,
+        "anger": 0,
+        "sadness": 0,
+        "surprise": 0,
+        "contempt": 0,
+        "disgust": 0
+      },
+      "trainable": true,
+      "notes": "中性/基线样本。"
+    },
+    "Fear": {
+      "target": "outside_target",
+      "targetLabels": {
+        "happy": 0,
+        "anger": 0,
+        "sadness": 0,
+        "surprise": 0,
+        "contempt": 0,
+        "disgust": 0
+      },
+      "trainable": false,
+      "notes": "暂不映射为吃惊。"
+    },
+    "Anxiety": {
+      "target": "auxiliary_state",
+      "targetLabels": {
+        "happy": 0,
+        "anger": 0,
+        "sadness": 0,
+        "surprise": 0,
+        "contempt": 0,
+        "disgust": 0
+      },
+      "trainable": false,
+      "notes": "可作为后续心理状态扩展，不直接硬映射六类。"
+    },
+    "Helplessness": {
+      "target": "auxiliary_state",
+      "targetLabels": {
+        "happy": 0,
+        "anger": 0,
+        "sadness": 0,
+        "surprise": 0,
+        "contempt": 0,
+        "disgust": 0
+      },
+      "trainable": false,
+      "notes": "可能与伤心有关，但不应直接并入 sadness。"
+    },
+    "Disappointment": {
+      "target": "auxiliary_state",
+      "targetLabels": {
+        "happy": 0,
+        "anger": 0,
+        "sadness": 0,
+        "surprise": 0,
+        "contempt": 0,
+        "disgust": 0
+      },
+      "trainable": false,
+      "notes": "可能与伤心/厌恶/鄙夷混合，不直接硬映射。"
+    }
+  },
+  "sourceDistribution11": [
+    "anger",
+    "disgust",
+    "fear",
+    "happiness",
+    "sadness",
+    "surprise",
+    "contempt",
+    "anxiety",
+    "helplessness",
+    "disappointment",
+    "neutral"
+  ],
+  "recommendedClipRecord": {
+    "sourceDataset": "MAFW",
+    "clipId": "",
+    "sourceSingleLabel": "",
+    "sourceMultiLabels": [],
+    "sourceDistribution11": {
+      "anger": 0,
+      "disgust": 0,
+      "fear": 0,
+      "happiness": 0,
+      "sadness": 0,
+      "surprise": 0,
+      "contempt": 0,
+      "anxiety": 0,
+      "helplessness": 0,
+      "disappointment": 0,
+      "neutral": 0
+    },
+    "description": {
+      "zh": "",
+      "en": ""
+    },
+    "targetLabels": {
+      "happy": 0,
+      "anger": 0,
+      "sadness": 0,
+      "surprise": 0,
+      "contempt": 0,
+      "disgust": 0
+    },
+    "auxiliaryLabels": {
+      "neutral": 0,
+      "fear": 0,
+      "anxiety": 0,
+      "helplessness": 0,
+      "disappointment": 0
+    },
+    "clipFeatures": {
+      "frameCount": 0,
+      "sampledFrames": 16,
+      "featureSequence": [],
+      "audioSequence": [],
+      "featureStats": {}
+    },
+    "metadata": {
+      "bbox": null,
+      "landmarks68": null,
+      "landmarks468": null,
+      "gender": ""
+    },
+    "quality": {
+      "trainable": true,
+      "validFaceRate": 0,
+      "hasAudio": true,
+      "hasDescription": true
+    }
+  },
+  "conversionRules": {
+    "singleLabel": "直接映射到对应 targetLabels，辅助类保留在 auxiliaryLabels。",
+    "multiLabels": "多个目标类可同时为 1，辅助类不硬映射到六类。",
+    "distribution11": "优先按 11 维分布转换成 targetLabels 和 auxiliaryLabels。",
+    "contempt": "MAFW 的 contempt 可作为本项目鄙夷维度的重要动态视频来源。",
+    "auxiliaryStates": "Fear/Anxiety/Helplessness/Disappointment 暂不直接映射六类，避免污染主目标。"
+  },
+  "licenseNotes": {
+    "researchOnly": true,
+    "noRedistribution": true,
+    "noCommercialUse": true,
+    "notes": "按 MAFW 官网 Terms & Conditions，仅限非商业研究，不得分发或商业利用原始 clips 或 derived data。"
+  },
+  "projectAdjustments": {
+    "databaseLevel": "支持 11 维来源分布、复合情绪、多标签和中文/英文描述。",
+    "trainingLevel": "以多模态复合情绪识别为最终方向。",
+    "annotationLevel": "人工标签页后续应支持中文描述文本，而不只是情绪滑杆。"
+  }
+}

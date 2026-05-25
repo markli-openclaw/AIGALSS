@@ -1,0 +1,111 @@
+{
+  "version": 1,
+  "source": "SAMM Long Videos",
+  "paper": "SAMM Long Videos: A Spontaneous Facial Micro- and Macro-Expressions Dataset",
+  "arxiv": "1911.01519",
+  "taskType": "micro_macro_expression_spotting_and_recognition",
+  "targetEmotions": ["happy", "anger", "sadness", "surprise", "contempt", "disgust"],
+  "datasetScale": {
+    "longVideos": 147,
+    "macroExpressions": 343,
+    "microExpressions": 159
+  },
+  "eventTypes": {
+    "micro": {
+      "description": "短时微表情事件",
+      "recommendedDurationMsMax": 500
+    },
+    "macro": {
+      "description": "明显宏表情事件",
+      "recommendedDurationMsMin": 500
+    },
+    "blink": {
+      "description": "眨眼，不应直接作为情绪事件"
+    },
+    "speech_mouth": {
+      "description": "说话口型运动，不应直接作为情绪事件"
+    },
+    "other_movement": {
+      "description": "头动、遮挡、非情绪动作"
+    }
+  },
+  "recommendedEventRecord": {
+    "sourceDataset": "SAMM Long Videos",
+    "subjectId": "",
+    "videoId": "",
+    "eventId": "",
+    "eventType": "micro",
+    "onsetFrame": 0,
+    "apexFrame": 0,
+    "offsetFrame": 0,
+    "durationFrames": 0,
+    "durationMs": 0,
+    "auLabels": [],
+    "targetLabels": {
+      "happy": 0,
+      "anger": 0,
+      "sadness": 0,
+      "surprise": 0,
+      "contempt": 0,
+      "disgust": 0
+    },
+    "auxiliaryLabels": {
+      "repression": 0,
+      "unknown": 0
+    },
+    "eventFeatures": {
+      "onsetFeatures": {},
+      "apexFeatures": {},
+      "offsetFeatures": {},
+      "deltaOnsetToApex": {},
+      "deltaApexToOffset": {},
+      "velocity": {},
+      "windowStats": {}
+    },
+    "spotting": {
+      "backgroundBefore": 0,
+      "backgroundAfter": 0,
+      "spottingConfidence": 0,
+      "overlapIoU": null
+    },
+    "quality": {
+      "trainable": true,
+      "hasAuLabels": true,
+      "hasOnsetApexOffset": true
+    }
+  },
+  "recommendedFrameLabels": {
+    "background": 0,
+    "micro": 1,
+    "macro": 2,
+    "blink": 3,
+    "speech_mouth": 4,
+    "other_movement": 5
+  },
+  "recommendedPipeline": [
+    "extract_frame_features",
+    "compute_temporal_deltas",
+    "spot_candidate_events",
+    "estimate_onset_apex_offset",
+    "classify_event_type",
+    "estimate_au_evidence",
+    "estimate_six_emotion_strengths"
+  ],
+  "firstRuleBasedSpotter": {
+    "signals": [
+      "mouthCornerLift_delta",
+      "mouthOpen_delta",
+      "eyeOpen_delta",
+      "browChange_delta",
+      "headTurn_delta",
+      "audioStress_delta"
+    ],
+    "durationWindowsMs": [100, 250, 500, 1000],
+    "notes": "第一版可用规则检测短时变化，后续替换为时序模型。"
+  },
+  "projectAdjustments": {
+    "databaseLevel": "增加 detected_events 表/结构。",
+    "trainingLevel": "拆分 spotting 和 recognition 两个任务。",
+    "productLevel": "智能眼镜需要连续事件检测，而不是只分析人工裁剪片段。"
+  }
+}

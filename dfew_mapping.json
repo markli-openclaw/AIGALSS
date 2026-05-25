@@ -1,0 +1,157 @@
+{
+  "version": 1,
+  "source": "DFEW",
+  "repository": "https://github.com/jiangxingxun/DFEW",
+  "homepage": "https://dfew-dataset.github.io/index.html",
+  "paper": "DFEW: A Large-Scale Database for Recognizing Dynamic Facial Expressions in the Wild",
+  "taskType": "dynamic_facial_expression_recognition",
+  "sourceLabels": {
+    "1": "Happy",
+    "2": "Sad",
+    "3": "Neutral",
+    "4": "Angry",
+    "5": "Surprise",
+    "6": "Disgust",
+    "7": "Fear"
+  },
+  "targetEmotions": ["happy", "anger", "sadness", "surprise", "contempt", "disgust"],
+  "labelMapping": {
+    "Happy": {
+      "target": "happy",
+      "targetLabels": {
+        "happy": 1,
+        "anger": 0,
+        "sadness": 0,
+        "surprise": 0,
+        "contempt": 0,
+        "disgust": 0
+      },
+      "trainable": true
+    },
+    "Sad": {
+      "target": "sadness",
+      "targetLabels": {
+        "happy": 0,
+        "anger": 0,
+        "sadness": 1,
+        "surprise": 0,
+        "contempt": 0,
+        "disgust": 0
+      },
+      "trainable": true
+    },
+    "Neutral": {
+      "target": "neutral",
+      "targetLabels": {
+        "happy": 0,
+        "anger": 0,
+        "sadness": 0,
+        "surprise": 0,
+        "contempt": 0,
+        "disgust": 0
+      },
+      "trainable": true,
+      "notes": "作为中性/基线样本。"
+    },
+    "Angry": {
+      "target": "anger",
+      "targetLabels": {
+        "happy": 0,
+        "anger": 1,
+        "sadness": 0,
+        "surprise": 0,
+        "contempt": 0,
+        "disgust": 0
+      },
+      "trainable": true
+    },
+    "Surprise": {
+      "target": "surprise",
+      "targetLabels": {
+        "happy": 0,
+        "anger": 0,
+        "sadness": 0,
+        "surprise": 1,
+        "contempt": 0,
+        "disgust": 0
+      },
+      "trainable": true
+    },
+    "Disgust": {
+      "target": "disgust",
+      "targetLabels": {
+        "happy": 0,
+        "anger": 0,
+        "sadness": 0,
+        "surprise": 0,
+        "contempt": 0,
+        "disgust": 1
+      },
+      "trainable": true
+    },
+    "Fear": {
+      "target": "outside_target",
+      "targetLabels": {
+        "happy": 0,
+        "anger": 0,
+        "sadness": 0,
+        "surprise": 0,
+        "contempt": 0,
+        "disgust": 0
+      },
+      "trainable": false,
+      "notes": "暂不映射为吃惊，避免污染 surprise。"
+    }
+  },
+  "missingTargets": {
+    "contempt": {
+      "available": false,
+      "notes": "DFEW 没有 contempt 标签，不应用它训练鄙夷正样本。"
+    }
+  },
+  "recommendedClipRecord": {
+    "sourceDataset": "DFEW",
+    "clipId": "",
+    "fold": 0,
+    "split": "train",
+    "sourceLabel": "",
+    "sourceLabelId": 0,
+    "sourceDistribution": {
+      "happy": 0,
+      "sadness": 0,
+      "neutral": 0,
+      "anger": 0,
+      "surprise": 0,
+      "disgust": 0,
+      "fear": 0
+    },
+    "targetLabels": {
+      "happy": 0,
+      "anger": 0,
+      "sadness": 0,
+      "surprise": 0,
+      "contempt": 0,
+      "disgust": 0
+    },
+    "clipFeatures": {
+      "frameCount": 0,
+      "sampledFrames": 16,
+      "featureSequence": [],
+      "featureStats": {}
+    },
+    "quality": {
+      "trainable": true,
+      "hasContemptLabel": false,
+      "validFaceRate": 0
+    }
+  },
+  "evaluation": {
+    "recommendedMetrics": ["UAR", "WAR"],
+    "notes": "UAR 对类别不均衡更敏感，适合本项目六类均衡目标。"
+  },
+  "projectAdjustments": {
+    "databaseLevel": "从逐帧数据升级到 clip/session 级动态数据库。",
+    "labelLevel": "clip 级标签或分布，frame 级特征。",
+    "trainingLevel": "使用时序模型或片段统计特征训练六维输出。"
+  }
+}

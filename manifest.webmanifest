@@ -1,0 +1,36 @@
+{
+  "name": "AI Glasses Emotion Lab",
+  "short_name": "AIGalss",
+  "description": "AI glasses emotion feature collection and analysis prototype.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#081013",
+  "theme_color": "#081013",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "实时测试",
+      "short_name": "实时",
+      "url": "./index.html"
+    },
+    {
+      "name": "数据库采集",
+      "short_name": "采集",
+      "url": "./capture.html"
+    },
+    {
+      "name": "数据库管理",
+      "short_name": "管理",
+      "url": "./manager.html"
+    }
+  ]
+}

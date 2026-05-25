@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>表情数据质量检查器</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <meta name="theme-color" content="#081013" />
+    <link rel="stylesheet" href="./inspector.css" />
+    <link rel="stylesheet" href="./pwa.css" />
+  </head>
+  <body>
+    <main class="inspector">
+      <header class="header">
+        <div>
+          <p class="eyebrow">数据检查</p>
+          <h1>JSON 质量报告</h1>
+        </div>
+        <nav>
+          <a href="./index.html">实时测试</a>
+          <a href="./capture.html">数据库采集</a>
+          <a href="./manager.html">数据库管理</a>
+          <a href="./labeler.html">人工标签</a>
+          <a href="./analyzer.html">视频分析</a>
+        </nav>
+      </header>
+
+      <section class="upload">
+        <label>
+          <span>选择导出的 JSON 文件</span>
+          <input id="jsonFile" type="file" accept="application/json,.json" />
+        </label>
+        <p id="status">等待选择文件</p>
+      </section>
+
+      <section class="summary" aria-label="summary">
+        <div>
+          <span>总帧数</span>
+          <strong id="totalFrames">0</strong>
+        </div>
+        <div>
+          <span>有效人脸帧</span>
+          <strong id="faceFrames">0</strong>
+        </div>
+        <div>
+          <span>人脸检测率</span>
+          <strong id="faceRate">0%</strong>
+        </div>
+        <div>
+          <span>建议</span>
+          <strong id="qualityLevel">待检查</strong>
+        </div>
+      </section>
+
+      <section class="report">
+        <h2>六类分数统计</h2>
+        <div id="emotionStats" class="emotion-stats"></div>
+      </section>
+
+      <section class="report">
+        <h2>数据质量提示</h2>
+        <ul id="warnings"></ul>
+      </section>
+    </main>
+
+    <script src="./pwa.js"></script>
+    <script src="./inspector.js"></script>
+  </body>
+</html>

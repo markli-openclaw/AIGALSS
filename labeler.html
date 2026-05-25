@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>表情数据人工标签</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <meta name="theme-color" content="#081013" />
+    <link rel="stylesheet" href="./labeler.css" />
+    <link rel="stylesheet" href="./pwa.css" />
+  </head>
+  <body>
+    <main class="labeler">
+      <header class="header">
+        <div>
+          <p class="eyebrow">人工标签</p>
+          <h1>批次标签整理</h1>
+        </div>
+        <nav>
+          <a href="./index.html">实时测试</a>
+          <a href="./capture.html">数据库采集</a>
+          <a href="./manager.html">数据库管理</a>
+          <a href="./sources.html">样本来源</a>
+          <a href="./analyzer.html">视频分析</a>
+        </nav>
+      </header>
+
+      <section class="notice">
+        这个页面只读取结构化特征，不读取或保存原始视频、音频。人工标签按采集批次生效，适合把“已知片段情绪”整理成训练数据。
+      </section>
+
+      <section class="toolbar">
+        <button id="loadLocal" type="button">读取本地数据库</button>
+        <label class="file-button">
+          导入 JSON
+          <input id="jsonFiles" type="file" accept="application/json,.json" multiple />
+        </label>
+        <button id="exportLabeledJson" type="button">导出带标签 JSON</button>
+        <button id="exportLabels" type="button">导出标签表</button>
+      </section>
+
+      <p id="status">等待读取数据</p>
+
+      <section class="summary" aria-label="summary">
+        <div>
+          <span>总数据</span>
+          <strong id="totalRows">0</strong>
+        </div>
+        <div>
+          <span>批次数</span>
+          <strong id="sessionCount">0</strong>
+        </div>
+        <div>
+          <span>已标注</span>
+          <strong id="labeledCount">0</strong>
+        </div>
+        <div>
+          <span>当前批次</span>
+          <strong id="selectedCount">0</strong>
+        </div>
+      </section>
+
+      <section class="workspace">
+        <aside class="sessions">
+          <div class="panel-title">
+            <h2>采集批次</h2>
+            <button id="showUnlabeled" type="button">只看未标</button>
+          </div>
+          <div id="sessionList" class="session-list"></div>
+        </aside>
+
+        <section class="details">
+          <div class="panel-title">
+            <h2 id="selectedTitle">选择一个批次</h2>
+            <span id="qualityBadge">待选择</span>
+          </div>
+
+          <div class="quality-grid">
+            <div>
+              <span>人脸检测率</span>
+              <strong id="selectedFaceRate">0%</strong>
+            </div>
+            <div>
+              <span>音频有效率</span>
+              <strong id="selectedAudioRate">0%</strong>
+            </div>
+            <div>
+              <span>质量状态</span>
+              <strong id="selectedQuality">待选择</strong>
+            </div>
+          </div>
+
+          <div id="selectedMeta" class="meta-grid"></div>
+          <div id="emotionStats" class="emotion-stats"></div>
+
+          <form class="label-form" id="labelForm">
+            <label>
+              <span>真实标签</span>
+              <select id="humanLabel">
+                <option value="">未标注</option>
+                <option value="happy">开心</option>
+                <option value="anger">愤怒</option>
+                <option value="sadness">伤心</option>
+                <option value="surprise">吃惊</option>
+                <option value="contempt">鄙夷</option>
+                <option value="disgust">厌恶</option>
+                <option value="neutral">平静/中性</option>
+                <option value="mixed">混合情绪</option>
+                <option value="uncertain">不确定</option>
+              </select>
+            </label>
+
+            <label>
+              <span>置信度</span>
+              <input id="labelConfidence" type="range" min="1" max="5" value="3" />
+            </label>
+
+            <label>
+              <span>备注</span>
+              <textarea id="labelNote" rows="4" placeholder="例如：争吵对白，主情绪是愤怒；夹杂厌恶。"></textarea>
+            </label>
+
+            <div class="button-row">
+              <button id="saveLabel" type="submit">保存标签</button>
+              <button id="clearLabel" type="button">清除标签</button>
+            </div>
+          </form>
+        </section>
+      </section>
+    </main>
+
+    <script src="./pwa.js"></script>
+    <script src="./labeler.js"></script>
+  </body>
+</html>
